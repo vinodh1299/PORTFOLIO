@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #EDE7D9;
+    color: #22271F;
+  }
+  
+  /* Custom scrollbar for ink theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EDE7D9;
+    border-left: 1px solid #9C9584;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #9C9584;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A9752B;
+  }
+}
+
+/* Engineering/Lab Notebook grid pattern background */
+.notebook-grid {
+  background-image: 
+    linear-gradient(to right, rgba(156, 149, 132, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(156, 149, 132, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dot grid for hero/subtle sections */
+.dot-grid {
+  background-image: radial-gradient(rgba(34, 39, 31, 0.15) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Redline margin for notebooks */
+.notebook-redline {
+  border-left: 1px solid rgba(140, 59, 46, 0.4);
+}
