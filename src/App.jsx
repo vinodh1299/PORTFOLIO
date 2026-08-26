@@ -178,15 +178,15 @@ const TRACE_PATHS = {
       { loc: "05 EDGE", action: "Flutter app syncs cached data and triggers notification", code: "PushAgent.notifyDevice(deviceId)" }
     ]
   },
-  musicSync: {
-    label: "Trace MUSIC-SYNC Audio Session",
-    buttonLabel: "03. MUSIC SYNC",
+  rohErp: {
+    label: "Trace ROH ERP Therapy & RBAC Sync",
+    buttonLabel: "03. ROH ERP SYNC",
     steps: [
-      { loc: "01 INTERFACE", action: "React Frontend listens to exact audio playback position", code: "AudioCtx.currentTime -> SyncBroker" },
-      { loc: "02 SERVICE", action: "WebSocket server broadcasts drift metrics to clients", code: "io.to(room).emit('sync_ping', { offset })" },
-      { loc: "03 DATA", action: "In-memory database queries active room session state", code: "redis.hgetall('session_state')" },
-      { loc: "04 INTELLIGENCE", action: "Drift compensation algorithm adjusts player timelines", code: "driftCompensationFactor = Math.min(drift, 150)" },
-      { loc: "05 EDGE", action: "Browser audio speakers adjust speed to keep music synced", code: "schedulePlaybackTick(adjustedTime)" }
+      { loc: "01 INTERFACE", action: "Therapist logs treatment session in Flutter client", code: "POST /api/v1/therapy/sessions { client_id, notes }" },
+      { loc: "02 SERVICE", action: "Express gateway verifies JWT token & RBAC role access", code: "rbacMiddleware.verifyRole('THERAPIST_WRITE')" },
+      { loc: "03 DATA", action: "MySQL database records therapy milestone & progress data", code: "INSERT INTO therapy_logs (client_id, milestone) VALUES..." },
+      { loc: "04 INTELLIGENCE", action: "Analytics module computes child progress trends", code: "AnalyticsEngine.calculateProgress(client_id)" },
+      { loc: "05 EDGE", action: "Syncs updated milestone data to Parent & Director dashboards", code: "NotificationAgent.pushToDashboard(parentId)" }
     ]
   }
 };
@@ -902,6 +902,93 @@ export default function App() {
                   </div>
                   <div className="text-[10px] text-[#B8B3A8] text-center mt-2">
                     Shift optimizer engine with PostgreSQL backend
+                  </div>
+                </div>
+              </div>
+            </ChalkTiltCard>
+
+            {/* Project Card 3: ROH-ERP */}
+            <ChalkTiltCard maxTilt={6} className="anime-project-card chalk-card p-6 md:p-8 rounded-xl border border-[#3A3A3A] hover:border-[#D9A05B]">
+              <div className="flex justify-between items-start border-b border-[#3A3A3A] pb-4 mb-6">
+                <div>
+                  <span className="font-mono text-xs text-[#D9A05B] font-semibold">AUTISM CENTER THERAPY ERP</span>
+                  <h3 className="font-handwriting text-3xl font-extrabold text-[#F5F1E8] tracking-tight mt-1">
+                    ROH-ERP
+                  </h3>
+                  <p className="font-mono text-xs text-[#B8B3A8] mt-1">
+                    Built-with: <span className="text-[#7FA98A] font-medium">Dart · Flutter · Express · MySQL · EJS Backoffice</span>
+                  </p>
+                </div>
+                <span className="bg-[#D9A05B] text-[#1B1B1B] font-mono text-[10px] font-bold px-3 py-1 rounded-full shadow-md">
+                  FEATURED #03
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="text-xs text-[#B8B3A8] space-y-4 leading-relaxed">
+                  <p>
+                    A Flutter-based therapy and client-tracking application built for the Ray of Hope Center for Autism, designed to replace manual registers and charts with a secure, role-specific dashboard system.
+                  </p>
+                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Modules & Features:</h4>
+                  <ul className="space-y-2 text-[#F5F1E8]">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Three Purpose-Built Dashboards:</strong> Directors get admin overviews, therapists manage treatment logs, and parents track progress & schedules.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Access Gated by RBAC:</strong> Granular role-based controls protecting sensitive client health and therapy milestones.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Fullstack Implementation:</strong> Built end-to-end, connecting the Flutter client with Node.js controllers and EJS admin utilities.</span>
+                    </li>
+                  </ul>
+                  <div className="pt-2">
+                    <a 
+                      href="https://github.com/vinodh1299/ROH-ERP" 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#D9A05B] border border-[#D9A05B] hover:bg-[#D9A05B] hover:text-[#1B1B1B] px-4 py-2 rounded-lg transition-all"
+                    >
+                      <FolderGit className="w-4 h-4" />
+                      <span>REPOSITORY CODE</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="bg-[#1B1B1B] p-4 rounded-xl border border-[#3A3A3A] flex flex-col justify-between font-mono text-xs">
+                  <div className="text-[11px] font-bold text-[#F5F1E8] uppercase mb-3 border-b border-[#3A3A3A] pb-2 flex justify-between">
+                    <span>Multi-Role Access Schema</span>
+                    <span className="text-[#7FA98A]">RBAC Gateway</span>
+                  </div>
+                  <div className="flex justify-center items-center py-4 bg-[#232323] rounded-lg">
+                    <svg viewBox="0 0 320 160" className="w-full h-auto max-h-44 stroke-[#7FA98A] fill-none" strokeWidth="1.5">
+                      <rect x="10" y="10" width="70" height="30" rx="4" className="stroke-[#7FA98A] fill-[#7FA98A]/10" />
+                      <text x="45" y="27" textAnchor="middle" stroke="none" fill="#7FA98A" className="text-[8px] font-bold">Parents UI</text>
+                      
+                      <rect x="10" y="60" width="70" height="30" rx="4" className="stroke-[#D9A05B] fill-[#D9A05B]/10" />
+                      <text x="45" y="77" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[8px] font-bold">Therapist UI</text>
+
+                      <rect x="10" y="110" width="70" height="30" rx="4" className="stroke-[#F5F1E8] fill-[#F5F1E8]/10" />
+                      <text x="45" y="127" textAnchor="middle" stroke="none" fill="#F5F1E8" className="text-[8px] font-bold">Director UI</text>
+
+                      <rect x="130" y="45" width="80" height="40" rx="4" className="stroke-[#D9A05B] fill-[#D9A05B]/10" />
+                      <text x="170" y="65" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[8px] font-bold">RBAC Gateway</text>
+                      <text x="170" y="76" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[7px]">[Express API]</text>
+
+                      <rect x="250" y="45" width="60" height="40" rx="4" className="stroke-[#7FA98A] fill-[#7FA98A]/10" />
+                      <text x="280" y="68" textAnchor="middle" stroke="none" fill="#7FA98A" className="text-[8px] font-bold">MySQL DB</text>
+
+                      <path d="M 80 25 L 130 55" className="stroke-[#7FA98A]" />
+                      <path d="M 80 75 L 130 65" className="stroke-[#D9A05B]" />
+                      <path d="M 80 125 L 130 75" className="stroke-[#F5F1E8]" />
+                      <path d="M 210 65 L 250 65" className="stroke-[#7FA98A]" />
+                    </svg>
+                  </div>
+                  <div className="text-[10px] text-[#B8B3A8] text-center mt-2">
+                    Multi-role routing structure gated by RBAC
                   </div>
                 </div>
               </div>
