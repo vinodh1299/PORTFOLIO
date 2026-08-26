@@ -145,14 +145,11 @@ const PRESETS = [
 ];
 
 const repositories = [
-  { name: "convert-app", lang: "Python", url: "https://github.com/vinodh1299/convert-app" },
   { name: "enterprise-ai-platform", lang: "Python", url: "https://github.com/vinodh1299/enterprise-ai-platform" },
   { name: "HRMs-ERP", lang: "Dart", url: "https://github.com/vinodh1299/HRMs-ERP" },
-  { name: "MUSIC-SYNC", lang: "TypeScript", url: "https://github.com/vinodh1299/MUSIC-SYNC" },
-  { name: "PRE-DISPATCH-INSPECTION", lang: "Java", url: "https://github.com/vinodh1299/PRE-DISPATCH-INSPECTION" },
-  { name: "python-api", lang: "Python", url: "https://github.com/vinodh1299/python-api" },
+  { name: "ROH-ERP", lang: "Dart", url: "https://github.com/vinodh1299/ROH-ERP" },
   { name: "ROH-BACKOFFICE", lang: "EJS", url: "https://github.com/vinodh1299/ROH-BACKOFFICE" },
-  { name: "ROH-ERP", lang: "Dart", url: "https://github.com/vinodh1299/ROH-ERP" }
+  { name: "PRE-DISPATCH-INSPECTION", lang: "Java", url: "https://github.com/vinodh1299/PRE-DISPATCH-INSPECTION" }
 ];
 
 const TRACE_PATHS = {
@@ -217,7 +214,7 @@ const SKILL_CATEGORIES = [
     ]
   },
   {
-    category: "PROGRAMMING LANGUAGES & EDGE",
+    category: "PROGRAMMING LANGUAGES & SYSTEMS",
     color: "amber",
     skills: [
       { name: "Java", level: "Servlets/APIs", icon: JavaIcon, tag: "Backend" },
@@ -441,23 +438,25 @@ export default function App() {
             {/* Profile Info Card */}
             <ChalkTiltCard className="chalk-card p-5 mb-6 border border-[#3A3A3A] hover:border-[#D9A05B]/80">
               <span className="font-mono text-[10px] text-[#D9A05B] block uppercase tracking-widest mb-1 font-bold">
-                [ FULLSTACK ARCHITECT ]
+                FULLSTACK SOFTWARE ARCHITECT
               </span>
               <h1 className="font-handwriting text-4xl font-bold tracking-tight text-[#F5F1E8] mb-1">
                 Vinodh
               </h1>
               <p className="font-mono text-xs text-[#7FA98A] font-semibold mb-3 flex items-center gap-1.5">
                 <Brain className="w-3.5 h-3.5" />
-                Fullstack & Edge AI
+                Fullstack & AI Engineer
               </p>
 
               <div className="text-xs text-[#B8B3A8] leading-relaxed space-y-3 border-t border-[#3A3A3A] pt-3">
                 <p>
-                  Building clean software systems — from multi-agent RAG search engines to production ERP solutions and edge device integrations.
+                  Building clean software systems — from multi-agent RAG search engines to production ERP solutions and web applications.
                 </p>
                 <div className="text-[11px] font-mono border-l-2 border-[#D9A05B] pl-2.5 bg-[#D9A05B]/10 py-1.5 text-[#F5F1E8] rounded-r">
                   CORE PRODUCTS: <br/>
-                  <span className="text-[#D9A05B] font-bold">enterprise-ai-platform</span>, <span className="text-[#7FA98A] font-bold">HRMs-ERP</span>
+                  <a href="https://github.com/vinodh1299/enterprise-ai-platform" target="_blank" rel="noreferrer" className="text-[#D9A05B] font-bold hover:underline">enterprise-ai-platform</a>,{" "}
+                  <a href="https://github.com/vinodh1299/HRMs-ERP" target="_blank" rel="noreferrer" className="text-[#7FA98A] font-bold hover:underline">HRMs-ERP</a>,{" "}
+                  <a href="https://github.com/vinodh1299/ROH-ERP" target="_blank" rel="noreferrer" className="text-[#D9A05B] font-bold hover:underline">ROH-ERP</a>
                 </div>
               </div>
             </ChalkTiltCard>
@@ -470,7 +469,7 @@ export default function App() {
               </div>
               <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
                 <span className="text-[#B8B3A8]">PRODUCTION:</span>
-                <span className="text-[#7FA98A] font-bold">100+ Commits</span>
+                <span className="text-[#7FA98A] font-bold">3 Systems Shipped</span>
               </div>
               <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
                 <span className="text-[#B8B3A8]">SPECIALIZATION:</span>
@@ -516,7 +515,7 @@ export default function App() {
               <div className="lg:col-span-7 space-y-4 chalk-title">
                 <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold tracking-wider flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#D9A05B]" />
-                  [ HANDCRAFTED SOFTWARE ENGINEERING ]
+                  HANDCRAFTED SOFTWARE ENGINEERING
                 </span>
                 
                 <h2 className="font-handwriting text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F5F1E8] leading-tight">
@@ -525,7 +524,7 @@ export default function App() {
                 </h2>
                 
                 <p className="text-sm text-[#B8B3A8] leading-relaxed pt-2">
-                  Full Stack & AI Engineer specializing in multi-agent RAG search, high-throughput backend APIs, role-based ERP systems, and edge device integrations.
+                  Full Stack & AI Engineer specializing in multi-agent RAG search, high-throughput backend APIs, role-based ERP platforms, and scalable web applications.
                 </p>
 
                 {/* CTAs & Stack Chips */}
@@ -568,7 +567,7 @@ export default function App() {
                     />
                     <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1B1B1B] via-[#1B1B1B]/70 to-transparent p-3 text-center">
                       <span className="font-handwriting text-lg font-bold text-[#F5F1E8] block">Vinodh</span>
-                      <span className="font-mono text-[10px] text-[#7FA98A]">Fullstack & Edge AI Engineer</span>
+                      <span className="font-mono text-[10px] text-[#7FA98A]">Fullstack & AI Engineer</span>
                     </div>
                   </div>
                 </ChalkTiltCard>
@@ -583,7 +582,7 @@ export default function App() {
               <div>
                 <span className="font-mono text-xs text-[#7FA98A] uppercase font-bold flex items-center gap-2">
                   <Brain className="w-4 h-4 text-[#7FA98A]" />
-                  [ CATEGORIZED SKILL MATRIX ]
+                  CATEGORIZED SKILL MATRIX
                 </span>
                 <h2 className="font-handwriting text-3xl font-bold text-[#F5F1E8] mt-0.5">
                   Skills & Technology Stack
@@ -645,7 +644,7 @@ export default function App() {
               <div>
                 <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-[#D9A05B]" />
-                  [ INTERACTIVE REQUEST TRACER ]
+                  INTERACTIVE REQUEST TRACER
                 </span>
                 <h2 className="font-handwriting text-3xl font-extrabold text-[#F5F1E8] mt-1">
                   5-Layer Request Flow
@@ -732,7 +731,7 @@ export default function App() {
             <div className="border-b border-[#3A3A3A] pb-3 flex items-center justify-between">
               <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
                 <FolderGit className="w-4 h-4 text-[#D9A05B]" />
-                [ MAJOR ENTERPRISE WORK ]
+                MAJOR ENTERPRISE WORK
               </span>
               <span className="text-[#7FA98A] text-xs font-mono font-bold">// FEATURED CASE STUDIES</span>
             </div>
@@ -1000,7 +999,7 @@ export default function App() {
             <div className="border-b border-[#3A3A3A] pb-3 flex items-center justify-between">
               <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#D9A05B]" />
-                [ 5 ARCHITECTURE STACK TIERS ]
+                5 ARCHITECTURE STACK TIERS
               </span>
               <span className="font-mono text-xs text-[#B8B3A8]">SYSTEM PIPELINE</span>
             </div>
@@ -1051,7 +1050,7 @@ export default function App() {
           <section className="chalk-card rounded-xl p-6 border border-[#3A3A3A]">
             <span className="font-mono text-xs text-[#D9A05B] uppercase block font-bold mb-4 flex items-center gap-2">
               <FolderGit className="w-4 h-4" />
-              [ REPOSITORY DIRECTORY INDEX ]
+              REPOSITORY DIRECTORY INDEX
             </span>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {repositories.map((repo, idx) => (
