@@ -60,15 +60,20 @@ const FlutterIcon = ({ className = "w-6 h-6" }) => (
 );
 
 const JavaIcon = ({ className = "w-6 h-6" }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M8.85 16.86s-1.12.35-2.73.4c-2.43.08-4.1-.73-4.1-1.78 0-1.5 2.87-2.12 5.17-2.12.68 0 1.33.06 1.9.17l-.24.89c-.5-.09-1.07-.15-1.66-.15-1.72 0-3.87.42-3.87 1.13 0 .47 1.15.86 3.01.8 1.25-.04 2.15-.29 2.15-.29l.37.95zm-2.02-3.83c-1.39 0-3.32.22-4.19.82-.41.28-.64.63-.64 1.02 0 1.13 1.81 1.95 4.96 1.95.27 0 .54-.01.81-.03l.36-.93c-.38.04-.77.06-1.17.06-2.52 0-3.76-.6-3.76-1.08 0-.2.13-.37.42-.52.7-.37 2.37-.58 3.52-.58l-.31-.71z" fill="#D9A05B"/>
-    <path d="M14.7 13.5c-.88 0-1.63.26-2.19.75-.43.37-.7.86-.77 1.41-.09.68.18 1.35.75 1.85.73.64 1.77.99 2.92.99 1.18 0 2.22-.36 2.94-1.01.55-.5.8-1.16.7-1.83-.08-.57-.36-1.05-.8-1.42-.58-.49-1.35-.74-2.25-.74zm.76 4.12c-.93 0-1.74-.27-2.24-.74-.35-.33-.51-.73-.45-1.14.05-.33.22-.62.48-.84.37-.32.9-.5 1.54-.5.67 0 1.23.18 1.6.51.27.24.42.54.43.86.01.41-.18.82-.54 1.14-.49.44-1.25.77-2.18.77z" fill="#7FA98A"/>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V9H6v10z" fill="#D9A05B" fillOpacity="0.2" stroke="#D9A05B" />
+    <path d="M18 11h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2" stroke="#D9A05B" />
+    <path d="M9 3c0 1.5-1 2-1 3.5" stroke="#7FA98A" />
+    <path d="M12 3c0 1.5-1 2-1 3.5" stroke="#7FA98A" />
+    <path d="M15 3c0 1.5-1 2-1 3.5" stroke="#7FA98A" />
   </svg>
 );
 
 const CPPIcon = ({ className = "w-6 h-6" }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M22.38 11.25h-1.88V9.38h-1.25v1.87h-1.87v1.25h1.87v1.88h1.25v-1.88h1.88v-1.25zm-6.25 0h-1.88V9.38h-1.25v1.87h-1.87v1.25h1.87v1.88h1.25v-1.88h1.88v-1.25zM9.57 6.44c-3.14 0-5.71 2.5-5.71 5.56s2.57 5.56 5.71 5.56c1.9 0 3.58-.92 4.6-2.35l-1.57-.96c-.63.92-1.7 1.52-2.9 1.52-1.92 0-3.48-1.48-3.48-3.3 0-1.82 1.56-3.3 3.48-3.3 1.2 0 2.27.6 2.9 1.52l1.57-.96c-1.02-1.43-2.7-2.35-4.6-2.35z" fill="#D9A05B"/>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M9 16.5A5.5 5.5 0 1 1 9 7.5a5.45 5.45 0 0 1 4.2 2" stroke="#D9A05B" />
+    <path d="M15 12h3M16.5 10.5v3" stroke="#7FA98A" />
+    <path d="M19.5 12h3M21 10.5v3" stroke="#7FA98A" />
   </svg>
 );
 
@@ -85,6 +90,36 @@ const JsTsIcon = ({ className = "w-6 h-6" }) => (
     <rect x="2" y="2" width="20" height="20" rx="3" fill="#D9A05B"/>
     <path d="M14 17.5c.8 0 1.5-.4 1.8-1l1.4.8c-.8 1.4-2 2.2-3.8 2.2-2.6 0-4.2-1.7-4.2-4.2 0-2.4 1.6-4.2 4.1-4.2 2 0 3.3 1 4 2.2l-1.4.8c-.5-.7-1.2-1.2-2.4-1.2-1.4 0-2.3 1-2.3 2.4s.9 2.4 2.8 2.4z" fill="#1B1B1B"/>
     <path d="M6 14.5c.5.8 1.2 1.3 2.2 1.3.9 0 1.5-.4 1.5-1.1 0-.7-.5-1-1.6-1.5l-.6-.2c-1.5-.6-2.5-1.4-2.5-3 0-1.7 1.4-3 3.4-3 1.6 0 2.8.6 3.5 1.8l-1.3.9c-.4-.7-1-1.1-2.1-1.1-1 0-1.5.4-1.5 1 0 .6.4.9 1.4 1.3l.6.2c1.8.7 2.7 1.5 2.7 3.1 0 1.9-1.5 3.1-3.7 3.1-2 0-3.3-.9-4-2.3l1.3-.9z" fill="#1B1B1B"/>
+  </svg>
+);
+
+const TsIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <rect x="2" y="2" width="20" height="20" rx="3" fill="#D9A05B"/>
+    <path d="M5 9h6v2H9v7H7v-7H5V9z" fill="#1B1B1B"/>
+    <path d="M12.5 15.5c.5.8 1.2 1.3 2.2 1.3.9 0 1.5-.4 1.5-1.1 0-.7-.5-1-1.6-1.5l-.6-.2c-1.5-.6-2.5-1.4-2.5-3 0-1.7 1.4-3 3.4-3 1.6 0 2.8.6 3.5 1.8l-1.3.9c-.4-.7-1-1.1-2.1-1.1-1 0-1.5.4-1.5 1 0 .6.4.9 1.4 1.3l.6.2c1.8.7 2.7 1.5 2.7 3.1 0 1.9-1.5 3.1-3.7 3.1-2 0-3.3-.9-4-2.3l1.3-.9z" fill="#1B1B1B"/>
+  </svg>
+);
+
+const TailwindIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C7.666 17.818 9.027 19.2 12.001 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" fill="#7FA98A"/>
+  </svg>
+);
+
+const HtmlCssIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z" stroke="#D9A05B" fill="#D9A05B" fillOpacity="0.15" />
+    <path d="M7 7h10l-.5 5H8.5l.5 5 3 1 3-1 .3-3" stroke="#D9A05B" />
+  </svg>
+);
+
+const NlpIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 2a10 10 0 0 0-10 10c0 2.3.8 4.4 2.1 6.1L3 22l4.1-1.1A9.9 9.9 0 1 0 12 2z" stroke="#D9A05B" fill="#D9A05B" fillOpacity="0.1" />
+    <circle cx="8" cy="12" r="1" fill="#D9A05B" />
+    <circle cx="12" cy="12" r="1" fill="#D9A05B" />
+    <circle cx="16" cy="12" r="1" fill="#D9A05B" />
   </svg>
 );
 
@@ -198,9 +233,9 @@ const SKILL_CATEGORIES = [
       { name: "React", level: "Production", icon: ReactIcon, tag: "UI Framework" },
       { name: "Flutter", level: "Cross-Platform", icon: FlutterIcon, tag: "Mobile/Web" },
       { name: "JavaScript", level: "ES6+", icon: JsTsIcon, tag: "Core" },
-      { name: "TypeScript", level: "Typed Code", icon: Code2, tag: "Language" },
-      { name: "HTML5 / CSS3", level: "Semantic", icon: Globe, tag: "Styling" },
-      { name: "Tailwind CSS", level: "Utility First", icon: Sparkles, tag: "Design" }
+      { name: "TypeScript", level: "Typed Code", icon: TsIcon, tag: "Language" },
+      { name: "HTML5 / CSS3", level: "Semantic", icon: HtmlCssIcon, tag: "Styling" },
+      { name: "Tailwind CSS", level: "Utility First", icon: TailwindIcon, tag: "Design" }
     ]
   },
   {
@@ -222,7 +257,7 @@ const SKILL_CATEGORIES = [
       { name: "Python", level: "Expert", icon: PythonIcon, tag: "AI/ML Core" },
       { name: "Machine Learning", level: "Models", icon: Brain, tag: "Algorithms" },
       { name: "RAG & pgvector", level: "Hybrid Vector", icon: Database, tag: "Search" },
-      { name: "NLP & LLMs", level: "ReAct Agents", icon: Workflow, tag: "Agents" },
+      { name: "NLP & LLMs", level: "ReAct Agents", icon: NlpIcon, tag: "Agents" },
       { name: "Neural Networks", level: "Deep Learning", icon: Cpu, tag: "AI Tiers" },
       { name: "MySQL / Postgres", level: "Relational", icon: PostgresIcon, tag: "Databases" }
     ]
@@ -235,7 +270,7 @@ const SKILL_CATEGORIES = [
       { name: "Java", level: "Servlets/APIs", icon: JavaIcon, tag: "Backend" },
       { name: "C / C++", level: "Embedded/Systems", icon: CPPIcon, tag: "Hardware" },
       { name: "Dart", level: "Flutter Core", icon: FlutterIcon, tag: "Mobile" },
-      { name: "TypeScript", level: "Typed Code", icon: Code2, tag: "Frontend/Node" },
+      { name: "TypeScript", level: "Typed Code", icon: TsIcon, tag: "Frontend/Node" },
       { name: "ESP32 / IoT", level: "Hardware Sensors", icon: Radio, tag: "Embedded" }
     ]
   }
