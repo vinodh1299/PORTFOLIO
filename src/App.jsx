@@ -515,11 +515,11 @@ export default function App() {
             <div className="space-y-2 font-mono text-xs">
               <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
                 <span className="text-[#B8B3A8]">LOCATION:</span>
-                <span className="text-[#F5F1E8]">Bengaluru, IN</span>
+                <span className="text-[#F5F1E8]">Hosur, IN</span>
               </div>
               <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
-                <span className="text-[#B8B3A8]">PRODUCTION:</span>
-                <span className="text-[#7FA98A] font-bold">3 Systems Shipped</span>
+                <span className="text-[#B8B3A8]">PROJECTS:</span>
+                <span className="text-[#7FA98A] font-bold">3 Engineered Systems</span>
               </div>
               <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
                 <span className="text-[#B8B3A8]">SPECIALIZATION:</span>
