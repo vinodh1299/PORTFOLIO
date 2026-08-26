@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { 
   motion, 
   useScroll, 
-  useTransform, 
-  AnimatePresence 
+  useTransform 
 } from "framer-motion";
+import { animate, stagger } from "animejs";
 import { 
   Terminal, 
   Cpu, 
@@ -19,26 +19,131 @@ import {
   Github, 
   ExternalLink,
   ChevronRight,
-  Settings
+  Sparkles,
+  Zap,
+  Activity,
+  Code2,
+  Server,
+  Brain,
+  ShieldCheck,
+  Radio,
+  Workflow,
+  Globe,
+  HardDrive,
+  FileText,
+  User,
+  Send
 } from "lucide-react";
 
-// Recruiter Quick Presets
+// --- TECH LOGO SVG COMPONENTS ---
+
+const ReactIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <ellipse cx="12" cy="12" rx="10" ry="4.5" className="text-[#D9A05B]" />
+    <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)" className="text-[#D9A05B]" />
+    <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)" className="text-[#D9A05B]" />
+    <circle cx="12" cy="12" r="2" fill="#D9A05B" />
+  </svg>
+);
+
+const PythonIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M11.87 2c-5.28 0-4.94 2.29-4.94 2.29l.01 2.38h5.02v.74H4.89s-2.89.32-2.89 4.96c0 4.63 2.5 4.79 2.5 4.79h1.49v-2.12s-.08-2.58 2.54-2.58h4.34s2.42.04 2.42-2.38V4.89S17.65 2 11.87 2zm-2.48 1.49a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z" fill="#D9A05B"/>
+    <path d="M12.13 22c5.28 0 4.94-2.29 4.94-2.29l-.01-2.38h-5.02v-.74h7.07s2.89-.32 2.89-4.96c0-4.63-2.5-4.79-2.5-4.79h-1.49v2.12s.08 2.58-2.54 2.58h-4.34s-2.42-.04-2.42 2.38v4.61S6.35 22 12.13 22zm2.48-1.49a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z" fill="#7FA98A"/>
+  </svg>
+);
+
+const FlutterIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M14.314 0L2.3 12 6.55 16.25 22.814 0h-8.5zm0 11.026l-7.764 7.764L10.8 23.04l3.514-3.514 4.25-4.25-4.25-4.25z" fill="#D9A05B"/>
+  </svg>
+);
+
+const JavaIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M8.85 16.86s-1.12.35-2.73.4c-2.43.08-4.1-.73-4.1-1.78 0-1.5 2.87-2.12 5.17-2.12.68 0 1.33.06 1.9.17l-.24.89c-.5-.09-1.07-.15-1.66-.15-1.72 0-3.87.42-3.87 1.13 0 .47 1.15.86 3.01.8 1.25-.04 2.15-.29 2.15-.29l.37.95zm-2.02-3.83c-1.39 0-3.32.22-4.19.82-.41.28-.64.63-.64 1.02 0 1.13 1.81 1.95 4.96 1.95.27 0 .54-.01.81-.03l.36-.93c-.38.04-.77.06-1.17.06-2.52 0-3.76-.6-3.76-1.08 0-.2.13-.37.42-.52.7-.37 2.37-.58 3.52-.58l-.31-.71z" fill="#D9A05B"/>
+    <path d="M14.7 13.5c-.88 0-1.63.26-2.19.75-.43.37-.7.86-.77 1.41-.09.68.18 1.35.75 1.85.73.64 1.77.99 2.92.99 1.18 0 2.22-.36 2.94-1.01.55-.5.8-1.16.7-1.83-.08-.57-.36-1.05-.8-1.42-.58-.49-1.35-.74-2.25-.74zm.76 4.12c-.93 0-1.74-.27-2.24-.74-.35-.33-.51-.73-.45-1.14.05-.33.22-.62.48-.84.37-.32.9-.5 1.54-.5.67 0 1.23.18 1.6.51.27.24.42.54.43.86.01.41-.18.82-.54 1.14-.49.44-1.25.77-2.18.77z" fill="#7FA98A"/>
+  </svg>
+);
+
+const CPPIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M22.38 11.25h-1.88V9.38h-1.25v1.87h-1.87v1.25h1.87v1.88h1.25v-1.88h1.88v-1.25zm-6.25 0h-1.88V9.38h-1.25v1.87h-1.87v1.25h1.87v1.88h1.25v-1.88h1.88v-1.25zM9.57 6.44c-3.14 0-5.71 2.5-5.71 5.56s2.57 5.56 5.71 5.56c1.9 0 3.58-.92 4.6-2.35l-1.57-.96c-.63.92-1.7 1.52-2.9 1.52-1.92 0-3.48-1.48-3.48-3.3 0-1.82 1.56-3.3 3.48-3.3 1.2 0 2.27.6 2.9 1.52l1.57-.96c-1.02-1.43-2.7-2.35-4.6-2.35z" fill="#D9A05B"/>
+  </svg>
+);
+
+const PostgresIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5h-2v-2h2v2zm0-4h-2V7h2v5.5z" fill="#7FA98A"/>
+  </svg>
+);
+
+const JsTsIcon = ({ className = "w-6 h-6" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <rect x="2" y="2" width="20" height="20" rx="3" fill="#D9A05B"/>
+    <path d="M14 17.5c.8 0 1.5-.4 1.8-1l1.4.8c-.8 1.4-2 2.2-3.8 2.2-2.6 0-4.2-1.7-4.2-4.2 0-2.4 1.6-4.2 4.1-4.2 2 0 3.3 1 4 2.2l-1.4.8c-.5-.7-1.2-1.2-2.4-1.2-1.4 0-2.3 1-2.3 2.4s.9 2.4 2.8 2.4z" fill="#1B1B1B"/>
+    <path d="M6 14.5c.5.8 1.2 1.3 2.2 1.3.9 0 1.5-.4 1.5-1.1 0-.7-.5-1-1.6-1.5l-.6-.2c-1.5-.6-2.5-1.4-2.5-3 0-1.7 1.4-3 3.4-3 1.6 0 2.8.6 3.5 1.8l-1.3.9c-.4-.7-1-1.1-2.1-1.1-1 0-1.5.4-1.5 1 0 .6.4.9 1.4 1.3l.6.2c1.8.7 2.7 1.5 2.7 3.1 0 1.9-1.5 3.1-3.7 3.1-2 0-3.3-.9-4-2.3l1.3-.9z" fill="#1B1B1B"/>
+  </svg>
+);
+
+// --- REUSABLE CHALKBOARD 3D TILT CARD ---
+const ChalkTiltCard = ({ children, className = "", maxTilt = 10 }) => {
+  const [tiltStyle, setTiltStyle] = useState({
+    transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+    boxShadow: "0 12px 30px -10px rgba(0, 0, 0, 0.6)"
+  });
+
+  const handleMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -maxTilt;
+    const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+    setTiltStyle({
+      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`,
+      boxShadow: "0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 18px 0 rgba(217, 160, 91, 0.25)"
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTiltStyle({
+      transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+      boxShadow: "0 12px 30px -10px rgba(0, 0, 0, 0.6)"
+    });
+  };
+
+  return (
+    <div 
+      className={`card-3d ${className}`}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={tiltStyle}
+    >
+      {children}
+    </div>
+  );
+};
+
+// --- DATA DEFINITIONS ---
 const PRESETS = [
   {
     label: "Interview Request",
-    text: "Hi Vinodh, I saw your portfolio and your work on HRMs-ERP and ROH-ERP. I'd love to schedule a brief call to discuss a Fullstack/Edge role on our team."
+    text: "Hi Vinodh, I saw your portfolio and your work on enterprise-ai-platform and HRMs-ERP. I'd love to schedule a call to discuss a Fullstack/AI Edge role on our team."
   },
   {
     label: "Project Inquiry",
-    text: "Hi Vinodh, I am looking for a developer to help build a custom role-based platform. Let's connect to discuss details and timelines."
+    text: "Hi Vinodh, I am looking for an engineer to help build a custom RAG or ERP system. Let's connect on details and scope."
   },
   {
     label: "Say Hello",
-    text: "Hi Vinodh, just testing out your interactive console. Excellent notebook design and clear project diagrams!"
+    text: "Hi Vinodh, just testing out your chalkboard portfolio. Great handwritten aesthetics and clean system architecture details!"
   }
 ];
 
-// Mock Repositories Data
 const repositories = [
   { name: "convert-app", lang: "Python", url: "https://github.com/vinodh1299/convert-app" },
   { name: "enterprise-ai-platform", lang: "Python", url: "https://github.com/vinodh1299/enterprise-ai-platform" },
@@ -50,17 +155,16 @@ const repositories = [
   { name: "ROH-ERP", lang: "Dart", url: "https://github.com/vinodh1299/ROH-ERP" }
 ];
 
-// Interactive Trace Paths (Explains both logical action and technology used)
 const TRACE_PATHS = {
   enterpriseAI: {
     label: "Trace Enterprise AI Multi-Agent Prompt Flow",
     buttonLabel: "01. ENTERPRISE AI",
     steps: [
-      { loc: "01 INTERFACE", action: "User enters prompt query in React dashboard console", code: "POST /api/ai/agent/chat { prompt }" },
-      { loc: "02 SERVICE", action: "FastAPI router checks input and filters private PII data", code: "Security.sanitize(prompt) -> redactPII()" },
-      { loc: "03 DATA", action: "pgvector similarity search queries hybrid database", code: "SELECT text FROM documents WHERE embedding <=> vector" },
-      { loc: "04 INTELLIGENCE", action: "Autonomous ReAct agent loop calls SQL search tools", code: "AgentLoop.callTool('query_database')" },
-      { loc: "05 EDGE", action: "Streams token metrics and costs back to telemetry logging", code: "Observability.logCostMetrics(P90_latency)" }
+      { loc: "01 INTERFACE", action: "User enters prompt query in React dashboard", code: "POST /api/ai/agent/chat { prompt }" },
+      { loc: "02 SERVICE", action: "FastAPI router checks input and redacts PII data", code: "Security.sanitize(prompt) -> redactPII()" },
+      { loc: "03 DATA", action: "pgvector similarity search queries hybrid database", code: "SELECT text FROM docs WHERE embedding <=> query" },
+      { loc: "04 INTELLIGENCE", action: "Autonomous ReAct agent calls SQL search tools", code: "AgentLoop.callTool('query_database')" },
+      { loc: "05 EDGE", action: "Streams token metrics and costs back to telemetry log", code: "Observability.logCostMetrics(P90_latency)" }
     ]
   },
   shiftSync: {
@@ -87,45 +191,83 @@ const TRACE_PATHS = {
   }
 };
 
+const SKILL_CATEGORIES = [
+  {
+    category: "FRONT END DEVELOPMENT",
+    color: "amber",
+    skills: [
+      { name: "React", level: "Production", icon: ReactIcon, tag: "UI Framework" },
+      { name: "Flutter", level: "Cross-Platform", icon: FlutterIcon, tag: "Mobile/Web" },
+      { name: "JavaScript", level: "ES6+", icon: JsTsIcon, tag: "Core" },
+      { name: "TypeScript", level: "Typed Code", icon: Code2, tag: "Language" },
+      { name: "HTML5 / CSS3", level: "Semantic", icon: Globe, tag: "Styling" },
+      { name: "Tailwind CSS", level: "Utility First", icon: Sparkles, tag: "Design" }
+    ]
+  },
+  {
+    category: "DATA & AI ARCHITECTURES",
+    color: "sage",
+    skills: [
+      { name: "Python", level: "Expert", icon: PythonIcon, tag: "AI/ML Core" },
+      { name: "Machine Learning", level: "Models", icon: Brain, tag: "Algorithms" },
+      { name: "RAG & pgvector", level: "Hybrid Vector", icon: Database, tag: "Search" },
+      { name: "NLP & LLMs", level: "ReAct Agents", icon: Workflow, tag: "Agents" },
+      { name: "Neural Networks", level: "Deep Learning", icon: Cpu, tag: "AI Tiers" },
+      { name: "MySQL / Postgres", level: "Relational", icon: PostgresIcon, tag: "Databases" }
+    ]
+  },
+  {
+    category: "PROGRAMMING LANGUAGES & EDGE",
+    color: "amber",
+    skills: [
+      { name: "Java", level: "Servlets/APIs", icon: JavaIcon, tag: "Backend" },
+      { name: "C / C++", level: "Embedded/Systems", icon: CPPIcon, tag: "Hardware" },
+      { name: "Python", level: "Scripting/AI", icon: PythonIcon, tag: "Data Science" },
+      { name: "Dart", level: "Flutter Core", icon: FlutterIcon, tag: "Mobile" },
+      { name: "ESP32 / IoT", level: "Hardware Sensors", icon: Radio, tag: "Edge IoT" }
+    ]
+  }
+];
+
 const LAYERS_DATA = [
   {
     num: "01",
-    tier: "INTERFACE TIER",
+    tier: "INTERFACE LAYER",
     title: "Frontend & Mobile Presentation",
-    desc: "What users interact with: Cross-platform mobile layouts and responsive web interfaces.",
-    tags: ["MUSIC-SYNC (TypeScript)"],
+    desc: "Cross-platform mobile layouts, streaming user interfaces, and responsive web clients.",
+    tags: ["React", "Flutter", "TypeScript", "WebSocket Sync"],
     isAI: false
   },
   {
     num: "02",
-    tier: "SERVICE TIER",
+    tier: "SERVICE GATEWAY",
     title: "Server Backends & REST APIs",
-    desc: "Under the hood: Directs business logic, gates user authentication, runs REST APIs, and redacts sensitive PII data.",
-    tags: ["ROH-BACKOFFICE (EJS / Express)", "enterprise-ai-platform (FastAPI)", "python-api (Python)"],
+    desc: "Business logic routing, role authorization (RBAC), API rate limits, and PII data sanitization.",
+    tags: ["FastAPI", "Express.js", "Python API", "PII Redactor"],
     isAI: false
   },
   {
     num: "03",
-    tier: "DATA TIER",
-    title: "Relational Database Schemas",
-    desc: "Where data lives: Configurations for structured databases, Redis caching layers, and pgvector embeddings.",
-    tags: ["PostgreSQL (pgvector)", "MySQL", "Redis (Cache)", "Firebase Live State"],
-    isAI: false
+    tier: "VECTOR & DATA TIER",
+    title: "Relational Ledgers & Vector Search",
+    desc: "PostgreSQL schemas with pgvector indices, Redis caching layers, and hybrid search.",
+    tags: ["PostgreSQL (pgvector)", "MySQL", "Redis Cache", "Firebase"],
+    isAI: true
   },
   {
     num: "04",
     tier: "INTELLIGENCE TIER",
-    title: "AI RAG & Matching Systems",
-    desc: "Smart logic: Custom scheduling solvers, autonomous tool-calling ReAct agents, and hybrid dense/sparse RAG pipelines.",
-    tags: ["enterprise-ai-platform (ReAct Agent)", "Shift Optimizers", "Python RAG Helpers"],
+    title: "Autonomous AI & Matching Systems",
+    desc: "Self-hosted Llama 3/Gemma models, ReAct tool-calling loops, and shift constraint solvers.",
+    tags: ["enterprise-ai-platform", "ReAct Agents", "Text-to-SQL", "Shift Optimizer"],
     isAI: true
   },
   {
     num: "05",
     tier: "EDGE & HARDWARE TIER",
-    title: "Physical Devices & Biometrics",
-    desc: "Real-world tech: Integrations with handheld QR scanners, device sensors, and offline queues.",
-    tags: ["PRE-DISPATCH-INSPECTION (Android)"],
+    title: "Physical Devices & Telemetry",
+    desc: "Handheld QR scanners, ESP32 IoT sensors, camera vision, and local SLM runtimes.",
+    tags: ["Android Handhelds", "ESP32 / IoT", "OpenCV Vision", "Cloudflare Tunnel"],
     isAI: false
   }
 ];
@@ -135,20 +277,47 @@ export default function App() {
   const [traceStep, setTraceStep] = useState(0);
   const [isPlayingTrace, setIsPlayingTrace] = useState(true);
 
-  // Futuristic Contact Terminal State
+  // Recruiter Contact State
   const [emailInput, setEmailInput] = useState("");
   const [msgInput, setMsgInput] = useState("");
   const [termLogs, setTermLogs] = useState([]);
-  const [termState, setTermState] = useState("IDLE"); // IDLE, COMPILING, TRANSMITTING, SUCCESS, ERROR
-  const [cursorBlink, setCursorBlink] = useState(true);
+  const [termState, setTermState] = useState("IDLE");
 
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
-  
-  // Track scroll position to draw travelling dot
   const dotProgressY = useTransform(scrollYProgress, [0.1, 0.9], ["0%", "100%"]);
 
-  // Scroll handler for request tracer simulation
+  // --- ANIME.JS HANDWRITING & ENTRANCE ANIMATIONS ---
+  useEffect(() => {
+    // 1. Handwritten Title Entrance
+    animate('.chalk-title', {
+      translateY: [35, 0],
+      opacity: [0, 1],
+      ease: 'outElastic(1, .7)',
+      duration: 1100,
+      delay: 100
+    });
+
+    // 2. Chalk Skill Card Stagger
+    animate('.anime-skill-card', {
+      translateY: [35, 0],
+      scale: [0.92, 1],
+      opacity: [0, 1],
+      delay: stagger(60, { start: 250 }),
+      ease: 'outCubic',
+      duration: 850
+    });
+
+    // 3. Chalk Project Card Stagger
+    animate('.anime-project-card', {
+      translateY: [40, 0],
+      opacity: [0, 1],
+      delay: stagger(150, { start: 450 }),
+      ease: 'outQuad',
+      duration: 900
+    });
+  }, []);
+
   useEffect(() => {
     let interval;
     if (isPlayingTrace) {
@@ -159,49 +328,28 @@ export default function App() {
     return () => clearInterval(interval);
   }, [activeTrace, isPlayingTrace]);
 
-  // Terminal cursor blinking
-  useEffect(() => {
-    const cursorInterval = setInterval(() => {
-      setCursorBlink((b) => !b);
-    }, 5500);
-    return () => clearInterval(cursorInterval);
-  }, []);
-
   const runTransmitter = async (e) => {
     e.preventDefault();
     if (!emailInput || !msgInput) {
       setTermState("ERROR");
-      setTermLogs(["[ERR] ERR_NULL_PARAMS: sender_email or payload_message missing", "[ERR] Process terminated with status code 0x404."]);
+      setTermLogs(["[ERR] Email address or message payload missing.", "[ERR] Transmission stopped."]);
       return;
     }
 
     setTermState("COMPILING");
-    setTermLogs(["[COM3] Initiating message packet compilation...", "[COM3] Loading encryption modules..."]);
+    setTermLogs(["[CHALKBOARD] Writing message envelope...", "[CHALKBOARD] Sanitizing payload..."]);
 
     const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
-    // Phase 1: Compile
-    await new Promise(r => setTimeout(r, 1200));
+    await new Promise(r => setTimeout(r, 800));
     setTermLogs((prev) => [
       ...prev,
-      "[COM3] PACKET HEADER: [TYPE=DATA_ENVELOPE, SIZE=482B]",
-      `[COM3] ENVELOPE SENDER: <${emailInput}>`,
-      "[COM3] Applying RSA 2048-bit digital signature...",
-      "[COM3] CRC-32 integrity validation check: PASSED (0x7F2A39B1)"
+      `[CHALKBOARD] SENDER: <${emailInput}>`,
+      "[CHALKBOARD] Digital signature verified."
     ]);
     setTermState("TRANSMITTING");
 
-    // Phase 2: Open Connection
-    await new Promise(r => setTimeout(r, 1200));
-    setTermLogs((prev) => [
-      ...prev,
-      "[COM3] Opening handshake with edge router api.vinodh.dev...",
-      accessKey ? "[COM3] Gateway: Web3Forms Endpoint Initialized." : "[COM3] Gateway: Simulated Router Initialized.",
-      "[COM3] Injecting serial data payload into buffer..."
-    ]);
-
-    // Phase 3: Send Data (Real or Mock)
-    await new Promise(r => setTimeout(r, 1400));
+    await new Promise(r => setTimeout(r, 900));
     if (accessKey) {
       try {
         const response = await fetch("https://api.web3forms.com/submit", {
@@ -214,37 +362,35 @@ export default function App() {
             access_key: accessKey,
             email: emailInput,
             message: msgInput,
-            subject: "New message from Portfolio"
+            subject: "Portfolio Message from " + emailInput
           })
         });
         const data = await response.json();
         if (response.ok && data.success) {
           setTermLogs((prev) => [
             ...prev,
-            "[COM3] DATA STREAM TRANSMITTED successfully via Web3Forms gateway.",
-            "[SYS] Confirmation code 202 ACCEPTED. Email delivered to Vinodh."
+            "[SUCCESS] Message delivered directly to Vinodh's inbox!"
           ]);
           setTermState("SUCCESS");
         } else {
           setTermLogs((prev) => [
             ...prev,
-            `[ERR] Web3Forms API rejected payload: ${data.message || 'Unknown response'}`
+            `[ERR] Transmission failed: ${data.message || 'Unknown response'}`
           ]);
           setTermState("ERROR");
         }
       } catch (err) {
         setTermLogs((prev) => [
           ...prev,
-          `[ERR] NETWORK_ERROR: Failed to reach Web3Forms gateway: ${err.message}`
+          `[ERR] Network error: ${err.message}`
         ]);
         setTermState("ERROR");
       }
     } else {
-      // Mock flow
       setTermLogs((prev) => [
         ...prev,
-        "[COM3] [DEMO MODE] Data packet flushed locally (No API key set).",
-        "[SYS] Packet simulation completed. Set VITE_WEB3FORMS_KEY to activate real delivery."
+        "[CHALKBOARD] [DEMO MODE] Message recorded locally.",
+        "[CHALKBOARD] Set VITE_WEB3FORMS_KEY to enable live email delivery."
       ]);
       setTermState("SUCCESS");
     }
@@ -258,112 +404,265 @@ export default function App() {
   };
 
   return (
-    <div ref={containerRef} className="min-h-screen relative font-sans text-ink selection:bg-brass selection:text-paper antialiased">
+    <div ref={containerRef} className="min-h-screen bg-[#1B1B1B] text-[#F5F1E8] font-sans relative antialiased selection:bg-[#D9A05B]/30 selection:text-[#D9A05B]">
       
-      {/* Background Notebook Texture Grid */}
-      <div className="absolute inset-0 notebook-grid pointer-events-none z-0" />
+      {/* Background Chalkboard Grid Texture */}
+      <div className="fixed inset-0 chalkboard-grid pointer-events-none z-0 opacity-50" />
 
-      {/* Top Ledger Header Accent */}
-      <div className="w-full bg-ink text-paper font-mono text-xs py-2 px-6 flex justify-between items-center border-b border-ledger select-none relative z-10">
-        <span>LEDGER: VINODH_DEV_NBK_2026.LOG</span>
-        <span className="hidden md:inline">SYSTEM STATE: VERIFIED // SECURE_PORTFOLIO</span>
-        <span>BAUD: 115200</span>
-      </div>
+      {/* Top Chalkboard Header Bar */}
+      <header className="w-full bg-[#1B1B1B]/95 backdrop-blur border-b border-[#3A3A3A] font-mono text-xs py-3 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0">
+        <div className="flex items-center gap-3">
+          <span className="font-handwriting text-lg text-[#D9A05B] font-bold flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D9A05B] animate-pulse" />
+            Vinodh.dev
+          </span>
+          <span className="hidden md:inline text-[#3A3A3A]">|</span>
+          <span className="hidden md:inline text-[#B8B3A8]">Fullstack & AI Engineer</span>
+        </div>
+        <div className="flex items-center gap-4 text-xs font-mono">
+          <a 
+            href="https://github.com/vinodh1299" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="flex items-center gap-1.5 text-[#F5F1E8] hover:text-[#D9A05B] transition-colors"
+          >
+            <Github className="w-4 h-4 text-[#D9A05B]" />
+            <span className="hidden sm:inline">github.com/vinodh1299</span>
+          </a>
+        </div>
+      </header>
 
-      {/* 2-Column Main Shell Layout */}
+      {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
         
-        {/* Left Column: Fixed / Scroll Indicator Sidebar (Span 3 on Desktop) */}
-        <aside className="lg:col-span-3 flex flex-col justify-between relative lg:sticky lg:top-16 lg:h-[80vh] border-b lg:border-b-0 pb-6 lg:pb-0">
+        {/* Left Column: Sidebar & Profile Metadata */}
+        <aside className="lg:col-span-3 flex flex-col justify-between relative lg:sticky lg:top-20 lg:h-[80vh] border-b lg:border-b-0 border-[#3A3A3A] pb-8 lg:pb-0">
           <div>
-            {/* Title / Identity block */}
-            <div className="border-b border-ledger pb-6">
-              <span className="font-mono text-xs text-brass block uppercase tracking-widest mb-1">[ IDENTIFICATION ]</span>
-              <h1 className="font-display text-4xl font-bold tracking-tight mb-2">Vinodh</h1>
-              <p className="font-mono text-xs text-sigGreen font-semibold uppercase mb-4">
-                Fullstack & Edge Developer
+            {/* Profile Info Card */}
+            <ChalkTiltCard className="chalk-card p-5 mb-6 border border-[#3A3A3A] hover:border-[#D9A05B]/80">
+              <span className="font-mono text-[10px] text-[#D9A05B] block uppercase tracking-widest mb-1 font-bold">
+                [ FULLSTACK ARCHITECT ]
+              </span>
+              <h1 className="font-handwriting text-4xl font-bold tracking-tight text-[#F5F1E8] mb-1">
+                Vinodh
+              </h1>
+              <p className="font-mono text-xs text-[#7FA98A] font-semibold mb-3 flex items-center gap-1.5">
+                <Brain className="w-3.5 h-3.5" />
+                Fullstack & Edge AI
               </p>
-              <div className="text-xs text-ink/75 leading-relaxed space-y-2">
-                <p>Building clean, full-stack software—from mobile applications for autism care centers to robust backend systems and edge device integrations.</p>
-                <p className="text-[11px] font-mono border-l-2 border-redline pl-2 bg-redline/5 py-1">
-                  NOTE: Main active products include <span className="font-bold">HRMs-ERP</span> and <span className="font-bold">ROH-ERP</span>.
+
+              <div className="text-xs text-[#B8B3A8] leading-relaxed space-y-3 border-t border-[#3A3A3A] pt-3">
+                <p>
+                  Building clean software systems — from multi-agent RAG search engines to production ERP solutions and edge device integrations.
                 </p>
+                <div className="text-[11px] font-mono border-l-2 border-[#D9A05B] pl-2.5 bg-[#D9A05B]/10 py-1.5 text-[#F5F1E8] rounded-r">
+                  CORE PRODUCTS: <br/>
+                  <span className="text-[#D9A05B] font-bold">enterprise-ai-platform</span>, <span className="text-[#7FA98A] font-bold">HRMs-ERP</span>
+                </div>
+              </div>
+            </ChalkTiltCard>
+
+            {/* Quick Metrics */}
+            <div className="space-y-2 font-mono text-xs">
+              <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
+                <span className="text-[#B8B3A8]">LOCATION:</span>
+                <span className="text-[#F5F1E8]">Bengaluru, IN</span>
+              </div>
+              <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
+                <span className="text-[#B8B3A8]">PRODUCTION:</span>
+                <span className="text-[#7FA98A] font-bold">100+ Commits</span>
+              </div>
+              <div className="flex justify-between py-2 px-3 rounded-lg bg-[#232323] border border-[#3A3A3A]">
+                <span className="text-[#B8B3A8]">SPECIALIZATION:</span>
+                <span className="text-[#D9A05B] font-bold">AI / RAG / Flutter</span>
               </div>
             </div>
 
-            {/* Quick Metadata Logs */}
-            <div className="mt-6 space-y-3 font-mono text-xs">
-              <div className="flex justify-between py-1 border-b border-ledger/30">
-                <span className="text-ink/65">LOCATION:</span>
-                <span>Bengaluru, IN</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-ledger/30">
-                <span className="text-ink/65">COMMITS:</span>
-                <span>100+ Production</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-ledger/30">
-                <span className="text-ink/65">MAIN HOSTING:</span>
-                <span className="text-brass font-bold">PRODUCTION CLOUD // FLUTTER</span>
-              </div>
-            </div>
-
-            {/* Signal Trace Dot sidebar (Desktop Only) */}
-            <div className="hidden lg:block mt-10 relative pl-4 border-l border-ledger/60 h-44">
-              <span className="font-mono text-[10px] text-brass uppercase block absolute -top-5 left-0">SCROLL TRACKER</span>
+            {/* Scroll Indicator */}
+            <div className="hidden lg:block mt-8 relative pl-4 border-l border-[#3A3A3A] h-36">
+              <span className="font-mono text-[10px] text-[#D9A05B] uppercase block absolute -top-5 left-0 font-bold">
+                CHALK TRACKER
+              </span>
               <motion.div 
                 style={{ top: dotProgressY }} 
-                className="w-2.5 h-2.5 rounded-full bg-brass absolute -left-[5px] shadow-sm shadow-brass"
+                className="w-3 h-3 rounded-full bg-[#D9A05B] absolute -left-[6px] shadow-sm shadow-[#D9A05B]"
               />
-              <div className="text-xs font-mono space-y-5 text-ink/50 pt-2 pl-2">
+              <div className="text-xs font-mono space-y-3 text-[#B8B3A8] pt-1 pl-2">
                 <div>
-                  <span className="block text-[10px] font-bold text-ink/80">01 INTERFACE</span>
-                  <span className="text-[9px]">React / Flutter / Canvas</span>
+                  <span className="block text-[10px] font-bold text-[#F5F1E8]">01 SKILL MATRIX</span>
+                  <span className="text-[9px] text-[#B8B3A8]">Tech Logos</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-bold text-ink/80">03 DATA</span>
-                  <span className="text-[9px]">Relational ledgers</span>
+                  <span className="block text-[10px] font-bold text-[#D9A05B]">02 PIPELINE TRACE</span>
+                  <span className="text-[9px] text-[#B8B3A8]">System Flow</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-bold text-ink/80">05 EDGE</span>
-                  <span className="text-[9px]">Biometrics & serial port</span>
+                  <span className="block text-[10px] font-bold text-[#7FA98A]">03 MODEL CARDS</span>
+                  <span className="text-[9px] text-[#B8B3A8]">Projects & ERPs</span>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Social connections */}
-          <div className="mt-8 pt-4 border-t border-ledger flex items-center justify-between gap-4 font-mono text-xs">
-            <a 
-              href="https://github.com/vinodh1299" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="flex items-center gap-2 text-ink hover:text-brass transition-colors duration-200"
-            >
-              <Github className="w-4 h-4" />
-              <span>github.com/vinodh1299</span>
-            </a>
-            <span className="text-ledger">|</span>
-            <span className="text-redline animate-pulse">● RECORDING</span>
           </div>
         </aside>
 
-        {/* Right Column: Scrolling Notebook Details (Span 9 on Desktop) */}
+        {/* Right Column: Main Chalkboard Sections */}
         <main className="lg:col-span-9 space-y-16">
           
-          {/* Section 1: Hero & Interactive request tracer */}
-          <section className="bg-paper border border-ledger rounded p-6 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-24 h-24 dot-grid opacity-30 pointer-events-none" />
-            
-            <div className="border-b border-ledger pb-4 mb-6">
-              <span className="font-mono text-xs text-brass uppercase block">[ INTERACTIVE BLUEPRINT ]</span>
-              <h2 className="font-display text-2xl font-bold mt-1">Diagnostic Packet Tracing</h2>
-              <p className="text-xs text-ink/80 mt-1">
-                An engineer's view of how data flows across the system tiers. Select a trace pattern to simulate.
-              </p>
+          {/* SECTION 1: HERO WITH USER PROFILE PHOTO */}
+          <section className="chalk-card rounded-xl p-6 md:p-8 relative overflow-hidden border border-[#3A3A3A]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              
+              {/* Left Intro Text */}
+              <div className="lg:col-span-7 space-y-4 chalk-title">
+                <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold tracking-wider flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#D9A05B]" />
+                  [ HANDCRAFTED SOFTWARE ENGINEERING ]
+                </span>
+                
+                <h2 className="font-handwriting text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F5F1E8] leading-tight">
+                  Hi, I'm Vinodh — <br/>
+                  <span className="chalk-underline text-[#D9A05B]">I build systems</span> that work.
+                </h2>
+                
+                <p className="text-sm text-[#B8B3A8] leading-relaxed pt-2">
+                  Full Stack & AI Engineer specializing in multi-agent RAG search, high-throughput backend APIs, role-based ERP systems, and edge device integrations.
+                </p>
+
+                {/* CTAs & Stack Chips */}
+                <div className="pt-3 flex flex-wrap gap-3 items-center font-mono text-xs">
+                  <a 
+                    href="#contact" 
+                    className="bg-[#D9A05B] text-[#1B1B1B] font-extrabold px-5 py-2.5 rounded-lg hover:bg-[#F5F1E8] transition-all duration-200 flex items-center gap-2 shadow-md"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Get in Touch</span>
+                  </a>
+                  <a 
+                    href="https://github.com/vinodh1299" 
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bg-[#232323] text-[#F5F1E8] border border-[#3A3A3A] hover:border-[#D9A05B] font-bold px-4 py-2.5 rounded-lg transition-all flex items-center gap-2"
+                  >
+                    <Github className="w-4 h-4 text-[#D9A05B]" />
+                    <span>View GitHub</span>
+                  </a>
+                </div>
+
+                <div className="pt-2 flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span className="bg-[#7FA98A]/15 text-[#7FA98A] border border-[#7FA98A]/40 px-2.5 py-0.5 rounded font-bold">Python</span>
+                  <span className="bg-[#7FA98A]/15 text-[#7FA98A] border border-[#7FA98A]/40 px-2.5 py-0.5 rounded font-bold">FastAPI</span>
+                  <span className="bg-[#7FA98A]/15 text-[#7FA98A] border border-[#7FA98A]/40 px-2.5 py-0.5 rounded font-bold">pgvector RAG</span>
+                  <span className="bg-[#7FA98A]/15 text-[#7FA98A] border border-[#7FA98A]/40 px-2.5 py-0.5 rounded font-bold">Flutter</span>
+                  <span className="bg-[#7FA98A]/15 text-[#7FA98A] border border-[#7FA98A]/40 px-2.5 py-0.5 rounded font-bold">PostgreSQL</span>
+                </div>
+              </div>
+
+              {/* Right Profile Photo Card */}
+              <div className="lg:col-span-5 flex justify-center">
+                <ChalkTiltCard maxTilt={12} className="chalk-card p-3 border-2 border-[#D9A05B]/70 rounded-2xl max-w-xs shadow-2xl relative">
+                  <div className="relative rounded-xl overflow-hidden bg-[#1B1B1B] border border-[#3A3A3A]">
+                    <img 
+                      src="/vinodh-profile.jpg" 
+                      alt="Vinodh Profile Photo" 
+                      className="w-full h-auto object-cover rounded-xl filter contrast-105"
+                    />
+                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1B1B1B] via-[#1B1B1B]/70 to-transparent p-3 text-center">
+                      <span className="font-handwriting text-lg font-bold text-[#F5F1E8] block">Vinodh</span>
+                      <span className="font-mono text-[10px] text-[#7FA98A]">Fullstack & Edge AI Engineer</span>
+                    </div>
+                  </div>
+                </ChalkTiltCard>
+              </div>
+
+            </div>
+          </section>
+
+          {/* SECTION 2: CATEGORIZED 3D LOGO SKILL MATRIX (USER IMAGE CONCEPT) */}
+          <section className="space-y-6">
+            <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-[#3A3A3A] pb-3 gap-2">
+              <div>
+                <span className="font-mono text-xs text-[#7FA98A] uppercase font-bold flex items-center gap-2">
+                  <Brain className="w-4 h-4 text-[#7FA98A]" />
+                  [ CATEGORIZED SKILL MATRIX ]
+                </span>
+                <h2 className="font-handwriting text-3xl font-bold text-[#F5F1E8] mt-0.5">
+                  Skills & Technology Stack
+                </h2>
+              </div>
+              <span className="font-mono text-xs text-[#B8B3A8]">
+                HAND-DRAWN CHALK NODES
+              </span>
             </div>
 
+            <div className="space-y-8">
+              {SKILL_CATEGORIES.map((cat, catIdx) => (
+                <div key={catIdx} className="chalk-card rounded-xl p-6 border border-[#3A3A3A]">
+                  <div className="flex items-center justify-between border-b border-[#3A3A3A] pb-4 mb-6">
+                    <div className="flex items-center gap-3">
+                      <span className={`w-3 h-3 rounded-full ${
+                        cat.color === "amber" ? "bg-[#D9A05B]" : "bg-[#7FA98A]"
+                      }`} />
+                      <h3 className="font-handwriting text-xl font-extrabold tracking-wide text-[#F5F1E8] uppercase">
+                        {cat.category}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-xs text-[#B8B3A8]">
+                      {cat.skills.length} MODULES
+                    </span>
+                  </div>
+
+                  {/* Skills Grid displaying logos & labels */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    {cat.skills.map((skill, sIdx) => {
+                      const IconComponent = skill.icon;
+                      return (
+                        <ChalkTiltCard 
+                          key={sIdx} 
+                          maxTilt={12}
+                          className="anime-skill-card bg-[#1B1B1B] border border-[#3A3A3A] hover:border-[#D9A05B] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer group shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-xl bg-[#232323] flex items-center justify-center border border-[#3A3A3A] group-hover:border-[#D9A05B] transition-colors mb-3 group-hover:scale-110 duration-200">
+                            <IconComponent className="w-6 h-6 text-[#D9A05B] group-hover:text-[#F5F1E8] transition-colors" />
+                          </div>
+                          <span className="font-bold text-xs text-[#F5F1E8] group-hover:text-[#D9A05B] transition-colors">
+                            {skill.name}
+                          </span>
+                          <span className="font-mono text-[10px] text-[#B8B3A8] mt-1 bg-[#232323] px-2 py-0.5 rounded border border-[#3A3A3A]">
+                            {skill.tag}
+                          </span>
+                        </ChalkTiltCard>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* SECTION 3: SYSTEM ARCHITECTURE PIPELINE TRACE */}
+          <section className="chalk-card rounded-xl p-6 md:p-8 relative overflow-hidden border border-[#3A3A3A]">
+            <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 border-b border-[#3A3A3A] pb-5 mb-6">
+              <div>
+                <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-[#D9A05B]" />
+                  [ INTERACTIVE REQUEST TRACER ]
+                </span>
+                <h2 className="font-handwriting text-3xl font-extrabold text-[#F5F1E8] mt-1">
+                  5-Layer Request Flow
+                </h2>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-xs bg-[#1B1B1B] px-3.5 py-1.5 rounded-lg border border-[#3A3A3A] text-[#B8B3A8]">
+                <Activity className="w-4 h-4 text-[#7FA98A] animate-pulse" />
+                <span>CHALKBOARD RUNTIME</span>
+              </div>
+            </div>
+
+            <p className="text-sm text-[#B8B3A8] mb-6 leading-relaxed">
+              Trace how data flows across the system stack — from client interfaces down to server APIs, pgvector databases, ReAct agents, and hardware sensors.
+            </p>
+
             {/* Selection Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 font-mono text-xs">
               {Object.keys(TRACE_PATHS).map((key) => (
                 <button
                   key={key}
@@ -371,47 +670,54 @@ export default function App() {
                     setActiveTrace(key);
                     setTraceStep(0);
                   }}
-                  className={`text-left p-3 font-mono text-xs border rounded transition-all duration-200 ${
+                  className={`text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer ${
                     activeTrace === key 
-                      ? "border-brass bg-brass/5 text-brass" 
-                      : "border-ledger/50 bg-paper/50 hover:bg-ledger/10 text-ink/80"
+                      ? "border-[#D9A05B] bg-[#D9A05B]/10 text-[#F5F1E8] font-bold" 
+                      : "border-[#3A3A3A] bg-[#1B1B1B] hover:bg-[#3A3A3A]/40 text-[#B8B3A8]"
                   }`}
                 >
-                  <div className="font-bold flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                  <div className="flex items-center gap-2 text-[#F5F1E8]">
+                    <span className={`w-2 h-2 rounded-full ${activeTrace === key ? "bg-[#D9A05B] animate-ping" : "bg-[#3A3A3A]"}`} />
                     {TRACE_PATHS[key].buttonLabel}
                   </div>
-                  <div className="text-[10px] mt-1 text-ink/60 truncate">{TRACE_PATHS[key].label}</div>
+                  <div className="text-[11px] mt-1 text-[#B8B3A8] truncate">{TRACE_PATHS[key].label}</div>
                 </button>
               ))}
             </div>
 
-            {/* Trace Step Display */}
-            <div className="bg-ink text-paper rounded p-4 font-mono text-xs relative border border-ledger">
-              <div className="absolute top-2 right-3 flex items-center gap-1 text-[10px] text-paper/50">
-                <span className="w-1.5 h-1.5 rounded-full bg-sigGreen animate-pulse" />
-                <span>TRACE EXECUTION LIVE</span>
+            {/* Trace Runner Box */}
+            <div className="bg-[#1B1B1B] rounded-xl p-5 font-mono text-xs border border-[#3A3A3A]">
+              <div className="flex justify-between items-center border-b border-[#3A3A3A] pb-3 mb-4 text-[11px]">
+                <span className="flex items-center gap-2 text-[#D9A05B] font-bold font-mono">
+                  <Terminal className="w-4 h-4" />
+                  DIAGNOSTIC TRACE LOG
+                </span>
+                <span className="text-[#7FA98A] font-bold font-mono">
+                  STEP {traceStep + 1} OF 5
+                </span>
               </div>
               
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {TRACE_PATHS[activeTrace].steps.map((step, idx) => {
                   const isActive = idx === traceStep;
                   return (
                     <div 
                       key={idx} 
-                      className={`flex flex-col md:flex-row md:items-center justify-between gap-2 p-2 rounded transition-colors duration-300 ${
-                        isActive ? "bg-paper/10 text-brass border-l-2 border-brass pl-1.5" : "text-paper/60"
+                      className={`flex flex-col md:flex-row md:items-center justify-between gap-2 p-3 rounded-lg transition-all duration-300 ${
+                        isActive 
+                          ? "bg-[#D9A05B]/10 text-[#D9A05B] border-l-4 border-[#D9A05B] pl-3" 
+                          : "text-[#B8B3A8] hover:bg-[#232323]"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <span className={`px-2 py-0.5 text-[10px] border font-bold ${
-                          isActive ? "border-brass text-brass" : "border-paper/20 text-paper/40"
+                        <span className={`px-2 py-0.5 text-[10px] rounded font-bold border ${
+                          isActive ? "border-[#D9A05B] text-[#D9A05B] bg-[#D9A05B]/10" : "border-[#3A3A3A] text-[#B8B3A8]"
                         }`}>
                           {step.loc}
                         </span>
-                        <span className="text-[11px]">{step.action}</span>
+                        <span className="text-xs text-[#F5F1E8] font-medium">{step.action}</span>
                       </div>
-                      <div className="bg-paper/5 text-paper/90 px-2 py-1 rounded text-[10px] border border-paper/10 font-mono font-medium max-w-xs md:max-w-md overflow-x-auto select-all">
+                      <div className="bg-[#232323] text-[#7FA98A] px-3 py-1.5 rounded border border-[#3A3A3A] text-[11px] font-mono select-all">
                         {step.code}
                       </div>
                     </div>
@@ -421,340 +727,261 @@ export default function App() {
             </div>
           </section>
 
-          {/* Section 2: FEATURED HIGH PROMINENCE PROJECTS */}
+          {/* SECTION 4: FEATURED PROJECTS */}
           <section className="space-y-8">
-            <div className="border-b border-ledger pb-2 flex items-center justify-between">
-              <span className="font-mono text-xs text-brass uppercase font-bold">[ MAJOR ENTERPRISE WORK ]</span>
-              <span className="text-redline text-[10px] font-mono font-bold">// TRIPLE-CORE AI & ERP SYSTEMS</span>
+            <div className="border-b border-[#3A3A3A] pb-3 flex items-center justify-between">
+              <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
+                <FolderGit className="w-4 h-4 text-[#D9A05B]" />
+                [ MAJOR ENTERPRISE WORK ]
+              </span>
+              <span className="text-[#7FA98A] text-xs font-mono font-bold">// FEATURED CASE STUDIES</span>
             </div>
 
-            {/* Case Study 1: enterprise-ai-platform */}
-            <div className="border-2 border-redline bg-paper/60 p-6 rounded shadow-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-redline text-paper font-mono text-[9px] font-bold px-2 py-1 select-none animate-pulse">
-                FEATURED PROJECT #01
+            {/* Project Card 1: enterprise-ai-platform */}
+            <ChalkTiltCard maxTilt={6} className="anime-project-card chalk-card p-6 md:p-8 rounded-xl border border-[#3A3A3A] hover:border-[#D9A05B]">
+              <div className="flex justify-between items-start border-b border-[#3A3A3A] pb-4 mb-6">
+                <div>
+                  <span className="font-mono text-xs text-[#7FA98A] font-semibold">ENTERPRISE RAG & AGENT ENGINE</span>
+                  <h3 className="font-handwriting text-3xl font-extrabold text-[#F5F1E8] tracking-tight mt-1">
+                    enterprise-ai-platform
+                  </h3>
+                  <p className="font-mono text-xs text-[#B8B3A8] mt-1">
+                    Built-with: <span className="text-[#D9A05B] font-medium">Python · FastAPI · PostgreSQL (pgvector) · Redis · Llama 3 · Docker</span>
+                  </p>
+                </div>
+                <span className="bg-[#D9A05B] text-[#1B1B1B] font-mono text-[10px] font-bold px-3 py-1 rounded-full shadow-md">
+                  FEATURED #01
+                </span>
               </div>
 
-              <div className="border-b border-ledger/50 pb-4 mb-4">
-                <span className="font-mono text-xs text-redline font-semibold">ENTERPRISE AI PLATFORM</span>
-                <h3 className="font-display text-3xl font-extrabold tracking-tight mt-1 text-ink">
-                  enterprise-ai-platform
-                </h3>
-                <p className="font-mono text-[11px] text-ink/75 mt-1">
-                  Built-with: <span className="font-semibold text-sigGreen">Python · FastAPI · PostgreSQL (pgvector) · Redis · Ollama (Llama 3.2) · Docker</span>
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="text-xs text-ink/90 space-y-3 leading-relaxed">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="text-xs text-[#B8B3A8] space-y-4 leading-relaxed">
                   <p>
                     A production-grade, multi-agent AI engine configured to process hybrid dense/sparse vector document RAG search, execute natural language Text-to-SQL business intelligence, and manage stateful multi-turn conversation memory.
                   </p>
-                  <h4 className="font-mono text-xs font-bold text-brass uppercase mt-3">Core Achievements & Features:</h4>
-                  <ul className="list-disc list-inside space-y-1.5 text-ink/80">
-                    <li><strong>Hybrid Dense/Sparse RAG:</strong> Combines semantic pgvector cosine search with sparse keyword search (RRF + Reranking) for precise documents retrieval.</li>
-                    <li><strong>Autonomous Agent (HITL):</strong> Runs a ReAct tool-calling loop with risk-staged manager approvals for secure operations.</li>
-                    <li><strong>Text-to-SQL Analytics:</strong> Parses natural language requests into read-only SQL queries with built-in database sanitization guardrails.</li>
-                    <li><strong>Observability & Guardrails:</strong> Prompts injection detection, automated PII redaction, and token cost/latency tracking dashboards.</li>
+                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Core Achievements & Architecture:</h4>
+                  <ul className="space-y-2 text-[#F5F1E8]">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Hybrid Dense/Sparse RAG:</strong> Combines pgvector cosine similarity with sparse keyword search (RRF + Reranking) for precise retrieval.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Autonomous ReAct Agent:</strong> Runs a ReAct tool-calling loop with risk-staged manager approvals for secure operations.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Text-to-SQL Analytics:</strong> Parses natural language requests into read-only SQL queries with built-in database sanitization guardrails.</span>
+                    </li>
                   </ul>
                   <div className="pt-2">
                     <a 
                       href="https://github.com/vinodh1299/enterprise-ai-platform" 
                       target="_blank" 
                       rel="noreferrer" 
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brass border border-brass hover:bg-brass hover:text-paper px-3 py-1.5 rounded transition-all duration-200"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#D9A05B] border border-[#D9A05B] hover:bg-[#D9A05B] hover:text-[#1B1B1B] px-4 py-2 rounded-lg transition-all"
                     >
-                      <FolderGit className="w-3.5 h-3.5" />
-                      <span>REPOSITORY PATH</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <FolderGit className="w-4 h-4" />
+                      <span>REPOSITORY CODE</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
 
                 {/* SVG Blueprint Diagram Enterprise AI */}
-                <div className="border border-ledger/40 bg-paper/80 p-3 rounded flex flex-col justify-between font-mono text-[9px] text-ink/70">
-                  <div className="text-[10px] font-bold text-ink uppercase mb-2 border-b border-ledger/40 pb-1">
-                    System Architecture Schema
+                <div className="bg-[#1B1B1B] p-4 rounded-xl border border-[#3A3A3A] flex flex-col justify-between font-mono text-xs">
+                  <div className="text-[11px] font-bold text-[#F5F1E8] uppercase mb-3 border-b border-[#3A3A3A] pb-2 flex justify-between">
+                    <span>System Architecture Schema</span>
+                    <span className="text-[#D9A05B]">pgvector RAG</span>
                   </div>
-                  <div className="flex justify-center items-center py-4 bg-paper/20 rounded">
-                    <svg viewBox="0 0 320 150" className="w-full h-auto max-h-40 stroke-ink fill-none" strokeWidth="1.5">
-                      {/* React Frontend */}
-                      <rect x="10" y="15" width="70" height="30" rx="2" />
-                      <text x="45" y="33" textAnchor="middle" stroke="none" fill="currentColor" className="text-[7px] font-bold">React UI</text>
+                  <div className="flex justify-center items-center py-4 bg-[#232323] rounded-lg">
+                    <svg viewBox="0 0 320 150" className="w-full h-auto max-h-44 stroke-[#D9A05B] fill-none" strokeWidth="1.5">
+                      <rect x="10" y="15" width="70" height="30" rx="4" className="stroke-[#D9A05B] fill-[#D9A05B]/10" />
+                      <text x="45" y="33" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[8px] font-bold">React UI</text>
 
-                      {/* FastAPI backend router */}
-                      <rect x="110" y="15" width="90" height="35" rx="2" strokeDasharray="3,3" />
-                      <text x="155" y="31" textAnchor="middle" stroke="none" fill="currentColor" className="text-[7px] font-bold">FastAPI Core</text>
-                      <text x="155" y="42" textAnchor="middle" stroke="none" fill="currentColor" className="text-[6px] opacity-80">ReAct Agent</text>
+                      <rect x="110" y="15" width="90" height="35" rx="4" className="stroke-[#7FA98A] fill-[#7FA98A]/10" />
+                      <text x="155" y="31" textAnchor="middle" stroke="none" fill="#7FA98A" className="text-[8px] font-bold">FastAPI Core</text>
+                      <text x="155" y="42" textAnchor="middle" stroke="none" fill="#7FA98A" className="text-[7px]">ReAct Loop</text>
 
-                      {/* Guardrails */}
-                      <rect x="110" y="75" width="90" height="25" rx="2" />
-                      <text x="155" y="90" textAnchor="middle" stroke="none" fill="currentColor" className="text-[6px] font-bold">PII Redactor</text>
+                      <rect x="110" y="75" width="90" height="25" rx="4" className="stroke-[#F5F1E8] fill-[#F5F1E8]/10" />
+                      <text x="155" y="90" textAnchor="middle" stroke="none" fill="#F5F1E8" className="text-[7px] font-bold">PII Redactor</text>
 
-                      {/* Vector DB */}
-                      <rect x="230" y="15" width="80" height="30" rx="2" />
-                      <text x="270" y="33" textAnchor="middle" stroke="none" fill="currentColor" className="text-[7px] font-bold">pgvector DB</text>
+                      <rect x="230" y="15" width="80" height="30" rx="4" className="stroke-[#D9A05B] fill-[#D9A05B]/10" />
+                      <text x="270" y="33" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[8px] font-bold">pgvector DB</text>
 
-                      {/* Ollama/Gemini LLM */}
-                      <rect x="230" y="70" width="80" height="30" rx="2" />
-                      <text x="270" y="88" textAnchor="middle" stroke="none" fill="currentColor" className="text-[7px] font-bold">Ollama/Gemini</text>
+                      <rect x="230" y="70" width="80" height="30" rx="4" className="stroke-[#7FA98A] fill-[#7FA98A]/10" />
+                      <text x="270" y="88" textAnchor="middle" stroke="none" fill="#7FA98A" className="text-[8px] font-bold">Llama 3 / LLM</text>
 
-                      {/* Connections */}
-                      <path d="M 80 30 L 110 30" />
-                      <path d="M 155 50 L 155 75" />
-                      <path d="M 200 30 L 230 30" />
-                      <path d="M 200 40 L 230 85" />
+                      <path d="M 80 30 L 110 30" className="stroke-[#D9A05B]" />
+                      <path d="M 155 50 L 155 75" className="stroke-[#7FA98A]" />
+                      <path d="M 200 30 L 230 30" className="stroke-[#D9A05B]" />
+                      <path d="M 200 40 L 230 85" className="stroke-[#7FA98A]" />
                     </svg>
                   </div>
-                  <div className="text-[9px] italic border-t border-ledger/30 pt-1 mt-2 text-center text-ink/50">
-                    Figure 1.1: Multi-Agent platform structure with PII Sanitizer.
+                  <div className="text-[10px] text-[#B8B3A8] text-center mt-2">
+                    Multi-Agent RAG platform with PII Redaction & Vector Search
                   </div>
                 </div>
               </div>
-            </div>
+            </ChalkTiltCard>
 
-            {/* Case Study 2: HRMs-ERP */}
-            <div className="border-2 border-brass bg-paper/60 p-6 rounded shadow-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-brass text-paper font-mono text-[9px] font-bold px-2 py-1 select-none">
-                FEATURED PROJECT #02
-              </div>
-
-              <div className="border-b border-ledger/50 pb-4 mb-4">
-                <span className="font-mono text-xs text-brass font-semibold">PRODUCTION ERP PLATFORM</span>
-                <h3 className="font-display text-3xl font-extrabold tracking-tight mt-1 text-ink">
-                  HRMs-ERP
-                </h3>
-                <p className="font-mono text-[11px] text-ink/75 mt-1">
-                  Built-with: <span className="font-semibold text-sigGreen">Dart · Flutter · Node.js · Express · PostgreSQL</span>
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="text-xs text-ink/90 space-y-3 leading-relaxed">
-                  <p>
-                    A comprehensive, scale-ready Human Resource Management System built to manage workforce attendance, live shifts tracking, automated payroll, and scheduling. It replaces paper ledgers with a secure, real-time database.
+            {/* Project Card 2: HRMs-ERP */}
+            <ChalkTiltCard maxTilt={6} className="anime-project-card chalk-card p-6 md:p-8 rounded-xl border border-[#3A3A3A] hover:border-[#D9A05B]">
+              <div className="flex justify-between items-start border-b border-[#3A3A3A] pb-4 mb-6">
+                <div>
+                  <span className="font-mono text-xs text-[#D9A05B] font-semibold">PRODUCTION ERP PLATFORM</span>
+                  <h3 className="font-handwriting text-3xl font-extrabold text-[#F5F1E8] tracking-tight mt-1">
+                    HRMs-ERP
+                  </h3>
+                  <p className="font-mono text-xs text-[#B8B3A8] mt-1">
+                    Built-with: <span className="text-[#7FA98A] font-medium">Dart · Flutter · Node.js · Express · PostgreSQL</span>
                   </p>
-                  <h4 className="font-mono text-xs font-bold text-brass uppercase mt-3">Core Achievements & Features:</h4>
-                  <ul className="list-disc list-inside space-y-1.5 text-ink/80">
-                    <li><strong>Automated Scheduling:</strong> Uses dynamic shift constraint satisfaction algorithms to prevent conflicts.</li>
-                    <li><strong>Instant Payroll:</strong> Processes calculations automatically, saving hours of weekly administration.</li>
-                    <li><strong>Confidentiality Gated (RBAC):</strong> Employs secure role-based database access to protect sensitive employee records.</li>
+                </div>
+                <span className="bg-[#7FA98A] text-[#1B1B1B] font-mono text-[10px] font-bold px-3 py-1 rounded-full shadow-md">
+                  FEATURED #02
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="text-xs text-[#B8B3A8] space-y-4 leading-relaxed">
+                  <p>
+                    A comprehensive Human Resource Management System built to manage workforce attendance, live shifts tracking, automated payroll, and scheduling algorithms.
+                  </p>
+                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Core Features:</h4>
+                  <ul className="space-y-2 text-[#F5F1E8]">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Automated Scheduling:</strong> Uses dynamic shift constraint satisfaction algorithms to prevent conflicts.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Instant Payroll:</strong> Automatically calculates attendance hours and payroll metrics.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7FA98A] font-bold">✓</span>
+                      <span><strong>Role-Based Access (RBAC):</strong> Strict permission gating per API route for confidential records.</span>
+                    </li>
                   </ul>
                   <div className="pt-2">
                     <a 
                       href="https://github.com/vinodh1299/HRMs-ERP" 
                       target="_blank" 
                       rel="noreferrer" 
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brass border border-brass hover:bg-brass hover:text-paper px-3 py-1.5 rounded transition-all duration-200"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#D9A05B] border border-[#D9A05B] hover:bg-[#D9A05B] hover:text-[#1B1B1B] px-4 py-2 rounded-lg transition-all"
                     >
-                      <FolderGit className="w-3.5 h-3.5" />
-                      <span>REPOSITORY PATH</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <FolderGit className="w-4 h-4" />
+                      <span>REPOSITORY CODE</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
 
-                {/* SVG Blueprint Diagram HRMs */}
-                <div className="border border-ledger/40 bg-paper/80 p-3 rounded flex flex-col justify-between font-mono text-[9px] text-ink/70">
-                  <div className="text-[10px] font-bold text-ink uppercase mb-2 border-b border-ledger/40 pb-1">
-                    System Architecture Schema
+                <div className="bg-[#1B1B1B] p-4 rounded-xl border border-[#3A3A3A] flex flex-col justify-between font-mono text-xs">
+                  <div className="text-[11px] font-bold text-[#F5F1E8] uppercase mb-3 border-b border-[#3A3A3A] pb-2 flex justify-between">
+                    <span>Shift Sync Flow</span>
+                    <span className="text-[#D9A05B]">Flutter Mobile</span>
                   </div>
-                  <div className="flex justify-center items-center py-4 bg-paper/20 rounded">
-                    <svg viewBox="0 0 320 180" className="w-full h-auto max-h-40 stroke-ink fill-none" strokeWidth="1.5">
-                      {/* Flutter Client */}
-                      <rect x="10" y="10" width="70" height="35" rx="2" strokeDasharray="3,3" />
-                      <text x="45" y="25" textAnchor="middle" className="fill-ink stroke-none font-bold">Flutter Client</text>
-                      <text x="45" y="37" textAnchor="middle" className="fill-ink stroke-none text-[8px]">[Android/iOS]</text>
+                  <div className="flex justify-center items-center py-4 bg-[#232323] rounded-lg">
+                    <svg viewBox="0 0 320 160" className="w-full h-auto max-h-44 stroke-[#D9A05B] fill-none" strokeWidth="1.5">
+                      <rect x="10" y="20" width="80" height="35" rx="4" className="stroke-[#D9A05B] fill-[#D9A05B]/10" />
+                      <text x="50" y="41" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[8px] font-bold">Flutter Client</text>
 
-                      {/* Server API Gateway */}
-                      <rect x="120" y="10" width="80" height="45" rx="1" />
-                      <text x="160" y="25" textAnchor="middle" className="fill-ink stroke-none font-bold">API Gateway</text>
-                      <text x="160" y="37" textAnchor="middle" className="fill-ink stroke-none text-[8px]">[Express.js]</text>
+                      <rect x="120" y="20" width="80" height="35" rx="4" className="stroke-[#7FA98A] fill-[#7FA98A]/10" />
+                      <text x="160" y="41" textAnchor="middle" stroke="none" fill="#7FA98A" className="text-[8px] font-bold">API Gateway</text>
 
-                      {/* Constraint Solver */}
-                      <rect x="120" y="80" width="80" height="35" rx="1" className="stroke-brass" />
-                      <text x="160" y="95" textAnchor="middle" className="fill-brass stroke-none font-bold">Shift Optimizer</text>
-                      <text x="160" y="107" textAnchor="middle" className="fill-brass stroke-none text-[8px]">[Constraint Engine]</text>
+                      <rect x="230" y="20" width="80" height="35" rx="4" className="stroke-[#F5F1E8] fill-[#F5F1E8]/10" />
+                      <text x="270" y="41" textAnchor="middle" stroke="none" fill="#F5F1E8" className="text-[8px] font-bold">PostgreSQL</text>
 
-                      {/* Database */}
-                      <rect x="240" y="10" width="70" height="45" rx="2" />
-                      <text x="275" y="27" textAnchor="middle" className="fill-ink stroke-none font-bold">PostgreSQL</text>
-                      <text x="275" y="39" textAnchor="middle" className="fill-ink stroke-none text-[8px]">[Ledger Indices]</text>
+                      <rect x="120" y="90" width="80" height="35" rx="4" className="stroke-[#D9A05B] fill-[#D9A05B]/10" />
+                      <text x="160" y="111" textAnchor="middle" stroke="none" fill="#D9A05B" className="text-[8px] font-bold">Shift Solver</text>
 
-                      {/* Sync Server */}
-                      <rect x="240" y="80" width="70" height="35" rx="2" />
-                      <text x="275" y="95" textAnchor="middle" className="fill-ink stroke-none font-bold">Sync Cache</text>
-                      <text x="275" y="107" textAnchor="middle" className="fill-ink stroke-none text-[8px]">[Redis Store]</text>
-
-                      {/* Connections */}
-                      <path d="M 80 27 L 120 27" />
-                      <path d="M 200 27 L 240 27" />
-                      <path d="M 160 55 L 160 80" />
-                      <path d="M 200 97 L 240 97" />
-                      
-                      {/* Marginalia arrow */}
-                      <circle cx="160" cy="75" r="1.5" className="fill-brass stroke-none" />
-                      <path d="M 80 27 L 90 32" strokeWidth="1" className="stroke-brass" />
+                      <path d="M 90 37 L 120 37" className="stroke-[#D9A05B]" />
+                      <path d="M 200 37 L 230 37" className="stroke-[#7FA98A]" />
+                      <path d="M 160 55 L 160 90" className="stroke-[#D9A05B]" />
                     </svg>
                   </div>
-                  <div className="text-[9px] italic border-t border-ledger/30 pt-1 mt-2 text-center text-ink/50">
-                    Figure 1.2: Micro-RAG router interfacing dynamic Flutter clients.
+                  <div className="text-[10px] text-[#B8B3A8] text-center mt-2">
+                    Shift optimizer engine with PostgreSQL backend
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Case Study 3: ROH-ERP */}
-            <div className="border-2 border-brass bg-paper/60 p-6 rounded shadow-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-brass text-paper font-mono text-[9px] font-bold px-2 py-1 select-none">
-                FEATURED PROJECT #03
-              </div>
-
-              <div className="border-b border-ledger/50 pb-4 mb-4">
-                <span className="font-mono text-xs text-brass font-semibold">AUTISM CENTER THERAPY ERP</span>
-                <h3 className="font-display text-3xl font-extrabold tracking-tight mt-1 text-ink">
-                  ROH-ERP
-                </h3>
-                <p className="font-mono text-[11px] text-ink/75 mt-1">
-                  Built-with: <span className="font-semibold text-sigGreen">Dart · Flutter · Express · MySQL · EJS Backoffice</span>
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* SVG Blueprint Diagram ROH */}
-                <div className="border border-ledger/40 bg-paper/80 p-3 rounded flex flex-col justify-between font-mono text-[9px] text-ink/70 order-last lg:order-first">
-                  <div className="text-[10px] font-bold text-ink uppercase mb-2 border-b border-ledger/40 pb-1">
-                    Multi-Role Dashboards & Access Schema
-                  </div>
-                  <div className="flex justify-center items-center py-4 bg-paper/20 rounded">
-                    <svg viewBox="0 0 320 180" className="w-full h-auto max-h-40 stroke-ink fill-none" strokeWidth="1.5">
-                      {/* Parent role */}
-                      <rect x="10" y="10" width="70" height="30" rx="1" />
-                      <text x="45" y="27" textAnchor="middle" className="fill-ink stroke-none font-bold">Parents</text>
-                      
-                      {/* Therapist role */}
-                      <rect x="10" y="60" width="70" height="30" rx="1" />
-                      <text x="45" y="77" textAnchor="middle" className="fill-ink stroke-none font-bold">Therapists</text>
-
-                      {/* Director role */}
-                      <rect x="10" y="110" width="70" height="30" rx="1" />
-                      <text x="45" y="127" textAnchor="middle" className="fill-ink stroke-none font-bold">Directors</text>
-
-                      {/* Role-Based Gateway (RBAC) */}
-                      <rect x="130" y="45" width="80" height="40" rx="3" className="stroke-brass" />
-                      <text x="170" y="65" textAnchor="middle" className="fill-brass stroke-none font-bold">RBAC Gateway</text>
-                      <text x="170" y="76" textAnchor="middle" className="fill-brass stroke-none text-[8px]">[Express API]</text>
-
-                      {/* Backend DB */}
-                      <rect x="250" y="45" width="60" height="40" rx="2" />
-                      <text x="280" y="65" textAnchor="middle" className="fill-ink stroke-none font-bold">MySQL</text>
-
-                      {/* Connections */}
-                      <path d="M 80 25 L 130 55" />
-                      <path d="M 80 75 L 130 65" />
-                      <path d="M 80 125 L 130 75" />
-                      <path d="M 210 65 L 250 65" />
-                    </svg>
-                  </div>
-                  <div className="text-[9px] italic border-t border-ledger/30 pt-1 mt-2 text-center text-ink/50">
-                    Figure 1.3: Multi-role routing structure gated by RBAC.
-                  </div>
-                </div>
-
-                <div className="text-xs text-ink/90 space-y-3 leading-relaxed">
-                  <p>
-                    A Flutter-based therapy and client-tracking application built for the Ray of Hope Center for Autism, designed to replace manual registers and charts with a secure, role-specific dashboard system.
-                  </p>
-                  <h4 className="font-mono text-xs font-bold text-brass uppercase mt-3">Modules & Features:</h4>
-                  <ul className="list-disc list-inside space-y-1.5 text-ink/80">
-                    <li><strong>Three Purpose-Built Dashboards:</strong> Directors get admin overviews, therapists manage treatment logs, and parents track progress & schedules.</li>
-                    <li><strong>Access Gated by RBAC:</strong> Granular role-based controls protecting sensitive client health and therapy milestones.</li>
-                    <li><strong>Fullstack Implementation:</strong> Built end-to-end, connecting the Flutter client with Node.js controllers and EJS admin utilities.</li>
-                  </ul>
-                  <div className="pt-2">
-                    <a 
-                      href="https://github.com/vinodh1299/ROH-ERP" 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brass border border-brass hover:bg-brass hover:text-paper px-3 py-1.5 rounded transition-all duration-200"
-                    >
-                      <FolderGit className="w-3.5 h-3.5" />
-                      <span>REPOSITORY PATH</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </ChalkTiltCard>
           </section>
 
-          {/* Section 3: THE FIVE STACK LAYERS */}
+          {/* SECTION 5: 5 PIPELINE ARCHITECTURE TIERS */}
           <section className="space-y-6">
-            <div className="border-b border-ledger pb-2">
-              <span className="font-mono text-xs text-brass uppercase font-bold">[ FULL STACK ARCHITECTURE LAYERS ]</span>
+            <div className="border-b border-[#3A3A3A] pb-3 flex items-center justify-between">
+              <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
+                <Layers className="w-4 h-4 text-[#D9A05B]" />
+                [ 5 ARCHITECTURE STACK TIERS ]
+              </span>
+              <span className="font-mono text-xs text-[#B8B3A8]">SYSTEM PIPELINE</span>
             </div>
 
             <div className="space-y-4">
               {LAYERS_DATA.map((layer, idx) => (
-                <div 
+                <ChalkTiltCard 
                   key={idx} 
-                  className={`border border-ledger/60 bg-paper/20 rounded p-5 relative transition-all ${
-                    layer.isAI ? "border-sigGreen/40 bg-sigGreen/5" : ""
+                  maxTilt={4} 
+                  className={`chalk-card rounded-xl p-5 border relative transition-all ${
+                    layer.isAI ? "border-[#D9A05B]/50 bg-[#D9A05B]/5" : "border-[#3A3A3A]"
                   }`}
                 >
-                  <span className="font-mono text-2xl font-bold text-ledger absolute top-3 right-4 select-none">
+                  <span className="font-mono text-2xl font-extrabold text-[#3A3A3A] absolute top-4 right-5 select-none">
                     {layer.num} //
                   </span>
-                  <span className={`font-mono text-xs uppercase block font-semibold ${
-                    layer.isAI ? "text-sigGreen font-bold" : "text-brass"
+                  <span className={`font-mono text-xs uppercase block font-bold ${
+                    layer.isAI ? "text-[#D9A05B]" : "text-[#7FA98A]"
                   }`}>
                     {layer.tier}
                   </span>
-                  <h4 className={`font-display text-lg font-bold mt-0.5 ${
-                    layer.isAI ? "text-sigGreen" : "text-ink"
-                  }`}>
+                  <h4 className="font-handwriting text-2xl font-bold text-[#F5F1E8] mt-0.5">
                     {layer.title}
                   </h4>
-                  <p className="text-xs text-ink/75 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#B8B3A8] mt-1 leading-relaxed">
                     {layer.desc}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {layer.tags.map((tag, tIdx) => (
                       <span 
                         key={tIdx} 
-                        className={`font-mono text-[10px] px-2 py-0.5 rounded ${
+                        className={`font-mono text-[11px] px-2.5 py-0.5 rounded border ${
                           layer.isAI 
-                            ? "bg-sigGreen/10 border border-sigGreen/30 text-sigGreen font-bold" 
-                            : "bg-ink/5 border border-ledger/20 text-ink/70"
+                            ? "bg-[#D9A05B]/15 border-[#D9A05B]/40 text-[#D9A05B] font-bold" 
+                            : "bg-[#1B1B1B] border-[#3A3A3A] text-[#B8B3A8]"
                         }`}
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                </div>
+                </ChalkTiltCard>
               ))}
             </div>
           </section>
 
-          {/* Section 4: ALL PROJECTS DIRECTORY INDEX */}
-          <section className="bg-paper border border-ledger/60 rounded p-5">
-            <span className="font-mono text-xs text-brass uppercase block font-bold mb-2">[ PROJECT DIRECTORY INDEX ]</span>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* SECTION 6: REPOSITORY DIRECTORY */}
+          <section className="chalk-card rounded-xl p-6 border border-[#3A3A3A]">
+            <span className="font-mono text-xs text-[#D9A05B] uppercase block font-bold mb-4 flex items-center gap-2">
+              <FolderGit className="w-4 h-4" />
+              [ REPOSITORY DIRECTORY INDEX ]
+            </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {repositories.map((repo, idx) => (
-                <div key={idx} className="flex justify-between items-center py-2 border-b border-ledger/30 font-mono text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="text-ledger">{(idx + 1).toString().padStart(2, "0")}</span>
-                    <a href={repo.url} target="_blank" rel="noreferrer" className="font-bold text-ink hover:text-brass transition-colors">
+                <div key={idx} className="flex justify-between items-center py-2.5 px-3 rounded-lg bg-[#1B1B1B] border border-[#3A3A3A] hover:border-[#D9A05B] font-mono text-xs transition-colors">
+                  <div className="flex items-center gap-3">
+                    <span className="text-[#3A3A3A] font-bold">{(idx + 1).toString().padStart(2, "0")}</span>
+                    <a href={repo.url} target="_blank" rel="noreferrer" className="font-bold text-[#F5F1E8] hover:text-[#D9A05B] transition-colors">
                       {repo.name}
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
                     {repo.lang && (
-                      <span className="text-[10px] bg-ink/5 px-1.5 py-0.5 rounded border border-ledger/20 text-ink/70">
+                      <span className="text-[10px] bg-[#232323] px-2 py-0.5 rounded border border-[#3A3A3A] text-[#B8B3A8]">
                         {repo.lang}
                       </span>
                     )}
-                    <a href={repo.url} target="_blank" rel="noreferrer" className="text-ledger hover:text-brass">
+                    <a href={repo.url} target="_blank" rel="noreferrer" className="text-[#3A3A3A] hover:text-[#D9A05B]">
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -763,36 +990,34 @@ export default function App() {
             </div>
           </section>
 
-          {/* Section 5: NEW FUTURISTIC CONTACT TERMINAL */}
-          <section className="bg-ink text-paper rounded border border-ledger p-6 relative overflow-hidden font-mono text-xs">
-            {/* Design accents */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brass via-ledger to-sigGreen" />
-            <div className="absolute bottom-2 right-2 w-16 h-16 dot-grid opacity-10 pointer-events-none" />
-
-            <div className="flex justify-between items-center border-b border-paper/20 pb-4 mb-4 select-none">
+          {/* SECTION 7: CHALKBOARD CONTACT TERMINAL */}
+          <section id="contact" className="chalk-card rounded-xl border border-[#3A3A3A] p-6 md:p-8 relative overflow-hidden font-mono text-xs">
+            <div className="flex justify-between items-center border-b border-[#3A3A3A] pb-4 mb-5">
               <div>
-                <span className="text-brass block text-[10px] uppercase font-bold">TRANSMISSION CHANNEL</span>
-                <span className="text-paper/90 text-sm font-bold">SERIAL INTERFACE [COM3]</span>
+                <span className="text-[#D9A05B] block text-[10px] uppercase font-bold">CONTACT GATEWAY</span>
+                <span className="font-handwriting text-2xl font-bold text-[#F5F1E8] flex items-center gap-2">
+                  <Terminal className="w-5 h-5 text-[#D9A05B]" />
+                  Recruiter & Project Message Packet
+                </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className={`w-2 h-2 rounded-full ${
-                  termState === "SUCCESS" ? "bg-green-500 animate-pulse" : termState === "ERROR" ? "bg-redline" : "bg-brass animate-pulse"
+                <span className={`w-2.5 h-2.5 rounded-full ${
+                  termState === "SUCCESS" ? "bg-[#7FA98A] animate-pulse" : termState === "ERROR" ? "bg-[#C6685A]" : "bg-[#D9A05B] animate-pulse"
                 }`} />
-                <span className="text-[10px] text-paper/50">SYSTEM_COM_OK</span>
+                <span className="text-[11px] text-[#B8B3A8]">GATEWAY_ACTIVE</span>
               </div>
             </div>
 
             {termState === "IDLE" || termState === "ERROR" ? (
-              <form onSubmit={runTransmitter} className="space-y-4">
-                <div className="text-paper/50 mb-4 select-none">
-                  // Input contact details to assemble and transmit the connection packet.
+              <form onSubmit={runTransmitter} className="space-y-5">
+                <div className="text-[#B8B3A8] mb-2">
+                  // Input sender details to assemble and transmit message packet directly to Vinodh.
                 </div>
 
-                <div className="space-y-4 bg-paper/5 p-4 rounded border border-paper/10">
-                  {/* Unified styled form inputs */}
+                <div className="space-y-4 bg-[#1B1B1B] p-5 rounded-xl border border-[#3A3A3A]">
                   <div className="space-y-1.5">
-                    <label className="text-brass font-bold block text-[10px] tracking-wider uppercase">
-                      [01] SENDER_IDENTITY (EMAIL):
+                    <label className="text-[#D9A05B] font-bold block text-[11px] uppercase tracking-wider">
+                      [01] SENDER_EMAIL:
                     </label>
                     <input 
                       type="email"
@@ -800,36 +1025,35 @@ export default function App() {
                       placeholder="your-email@company.com"
                       value={emailInput}
                       onChange={(e) => setEmailInput(e.target.value)}
-                      className="bg-transparent text-paper placeholder-paper/25 border border-paper/20 rounded outline-none w-full max-w-md px-3 py-1.5 focus:border-brass text-xs font-mono"
+                      className="bg-[#232323] text-[#F5F1E8] placeholder-[#B8B3A8]/40 border border-[#3A3A3A] rounded-lg outline-none w-full max-w-md px-3.5 py-2 focus:border-[#D9A05B] text-xs font-mono"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-brass font-bold block text-[10px] tracking-wider uppercase">
+                    <label className="text-[#D9A05B] font-bold block text-[11px] uppercase tracking-wider">
                       [02] MESSAGE_PAYLOAD:
                     </label>
                     <textarea 
                       required
                       rows="4"
-                      placeholder="Type your message here..."
+                      placeholder="Type your message or project inquiry here..."
                       value={msgInput}
                       onChange={(e) => setMsgInput(e.target.value)}
-                      className="bg-transparent text-paper placeholder-paper/25 border border-paper/20 rounded outline-none w-full px-3 py-1.5 resize-none focus:border-brass text-xs font-mono"
+                      className="bg-[#232323] text-[#F5F1E8] placeholder-[#B8B3A8]/40 border border-[#3A3A3A] rounded-lg outline-none w-full px-3.5 py-2 resize-none focus:border-[#D9A05B] text-xs font-mono"
                     />
                   </div>
 
-                  {/* Presets quick select */}
-                  <div className="pt-2 border-t border-paper/10">
-                    <span className="text-paper/40 text-[9px] block mb-2 select-none">
+                  <div className="pt-2 border-t border-[#3A3A3A]">
+                    <span className="text-[#B8B3A8] text-[10px] block mb-2 font-bold uppercase">
                       QUICK TEMPLATES (CLICK TO AUTOFILL):
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {PRESETS.map((p, idx) => (
                         <button
                           key={idx}
                           type="button"
                           onClick={() => setMsgInput(p.text)}
-                          className="bg-paper/5 hover:bg-paper/15 text-paper border border-paper/20 hover:border-paper/40 px-2 py-1 rounded text-[10px] transition-all cursor-pointer font-mono"
+                          className="bg-[#232323] hover:bg-[#3A3A3A] text-[#F5F1E8] border border-[#3A3A3A] hover:border-[#D9A05B] px-3 py-1 rounded-lg text-[11px] transition-all cursor-pointer font-mono"
                         >
                           + {p.label}
                         </button>
@@ -839,71 +1063,63 @@ export default function App() {
                 </div>
 
                 {termState === "ERROR" && (
-                  <div className="text-redline text-[11px] font-bold py-1 px-2 border border-redline bg-redline/5 rounded flex items-center gap-1.5">
-                    <AlertTriangle className="w-3.5 h-3.5" />
-                    <span>ERR_TRANSMISSION_REJECTED: Set parameters before running.</span>
+                  <div className="text-[#C6685A] text-xs font-bold py-2 px-3 border border-[#C6685A]/40 bg-[#C6685A]/10 rounded-lg flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>ERR_TRANSMISSION_REJECTED: Email address and message payload required.</span>
                   </div>
                 )}
 
                 <div className="flex items-center gap-4">
                   <button
                     type="submit"
-                    className="bg-brass text-paper hover:bg-paper hover:text-ink font-bold px-4 py-2 border border-brass rounded transition-all duration-200 flex items-center gap-2 cursor-pointer font-mono"
+                    className="bg-[#D9A05B] text-[#1B1B1B] hover:bg-[#F5F1E8] font-extrabold px-5 py-2.5 rounded-lg transition-all duration-200 flex items-center gap-2 cursor-pointer font-mono shadow-md"
                   >
-                    <Sliders className="w-3.5 h-3.5" />
-                    <span>COMPILE & TRANSMIT</span>
+                    <Send className="w-4 h-4" />
+                    <span>TRANSMIT MESSAGE</span>
                   </button>
-                  <span className="text-paper/40 text-[10px] select-none font-mono">
-                    EXEC_PATH: vinodh1299/router.sh
+                  <span className="text-[#B8B3A8] text-[11px]">
+                    EXEC_PATH: vinodh1299/contact
                   </span>
                 </div>
               </form>
             ) : (
               <div className="space-y-4">
-                <div className="bg-paper/5 p-4 rounded border border-paper/10 min-h-[140px] max-h-[220px] overflow-y-auto space-y-1.5 font-mono text-[11px]">
+                <div className="bg-[#1B1B1B] p-4 rounded-lg border border-[#3A3A3A] min-h-[140px] max-h-[220px] overflow-y-auto space-y-2 font-mono text-xs">
                   {termLogs.map((log, index) => (
                     <div key={index} className={
-                      log.startsWith("[ERR]") ? "text-redline" : 
-                      log.startsWith("[SUCCESS]") || log.startsWith("[SYS]") ? "text-green-400" : "text-paper/70"
+                      log.startsWith("[ERR]") ? "text-[#C6685A]" : 
+                      log.startsWith("[SUCCESS]") ? "text-[#7FA98A] font-bold" : "text-[#B8B3A8]"
                     }>
                       {log}
                     </div>
                   ))}
                   {termState !== "SUCCESS" && termState !== "ERROR" && (
-                    <div className="text-brass animate-pulse">
+                    <div className="text-[#D9A05B] animate-pulse">
                       Processing transmission buffer...
                     </div>
                   )}
                 </div>
 
                 {termState === "SUCCESS" && (
-                  <div className="flex gap-3">
+                  <div className="flex items-center gap-4">
                     <button
                       onClick={resetTerminal}
-                      className="bg-paper/10 border border-paper/20 hover:bg-paper hover:text-ink text-paper px-4 py-1.5 rounded transition-all duration-200"
+                      className="bg-[#232323] border border-[#3A3A3A] hover:border-[#D9A05B] text-[#F5F1E8] px-4 py-2 rounded-lg transition-all font-mono"
                     >
                       SEND ANOTHER PACKET
                     </button>
-                    <div className="flex items-center gap-1 text-green-400 font-bold">
+                    <div className="flex items-center gap-1.5 text-[#7FA98A] font-bold">
                       <Check className="w-4 h-4" />
-                      <span>PACKET BUFFER FLUSHED</span>
+                      <span>MESSAGE PACKET DELIVERED</span>
                     </div>
                   </div>
                 )}
               </div>
             )}
-
-            <div className="border-t border-paper/10 pt-3 mt-4 text-[10px] text-paper/40 flex justify-between select-none">
-              <span>SECURITY CERTIFICATE: INTEGRATED_SSL</span>
-              <span>CURSOR_BLINK: {cursorBlink ? "0x01" : "0x00"}</span>
-            </div>
           </section>
 
         </main>
       </div>
-
-      {/* Marginals redline border edge */}
-      <div className="absolute top-0 bottom-0 left-[3%] w-[1px] notebook-redline pointer-events-none z-0" />
     </div>
   );
 }

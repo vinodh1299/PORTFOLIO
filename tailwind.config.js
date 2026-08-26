@@ -7,19 +7,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#EDE7D9",
-        ink: "#22271F",
-        ledger: "#9C9584",
-        brass: "#A9752B",
-        sigGreen: "#4C5F49",
-        redline: "#8C3B2E",
+        boardBg: "#1B1B1B",
+        boardCard: "#232323",
+        chalkWhite: "#F5F1E8",
+        chalkMuted: "#B8B3A8",
+        amberChalk: "#D9A05B",
+        sageChalk: "#7FA98A",
+        dividerChalk: "#3A3A3A",
+        terracottaRed: "#C6685A",
+      },
+      boxShadow: {
+        'chalk-card': '0 15px 35px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(58, 58, 58, 0.8)',
+        'chalk-hover': '0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 15px 0 rgba(217, 160, 91, 0.25)',
       },
       fontFamily: {
-        display: ["Fraunces", "Georgia", "serif"],
-        sans: ["Inter", "sans-serif"],
-        mono: ["'IBM Plex Mono'", "monospace"],
+        handwriting: ["'Architects Daughter'", "'Caveat'", "cursive"],
+        display: ["'Architects Daughter'", "'Caveat'", "cursive"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
       },
     },
   },
   plugins: [],
 }
+
+
+

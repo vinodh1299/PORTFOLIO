@@ -1,81 +1,32 @@
-# Portfolio Theme: "Working Draft"
+# Portfolio Theme: "Dark Chalkboard Portfolio"
 
-An engineer's technical notebook — drafting tables, machinist ledgers, lab notebooks. Paper, ink, graphite. No cyberpunk, no glow, no dark-mode-with-neon-accent. Color is used the way an engineer uses a red pencil: sparingly, to mark what matters.
+A matte black chalkboard surface (`#1B1B1B`) where technical work is hand-drawn and clearly explained — warm, human, confident, and distinct.
 
-## Rationale
+## Visual Rationale
 
-Most fullstack portfolios flatten a skill set into a tag cloud (Languages / Frameworks / Databases...). This stack is genuinely layered — hardware (ESP32/IoT) → data (Postgres/pgvector) → AI (RAG, agents) → backend → interface — so the design keeps that layering instead of hiding it.
+A teacher's board, not a sci-fi panel. Work explained with clarity, written by hand, with real engineering craft underneath.
 
-## Color
+## Color Tokens
 
 | Token | Hex | Use |
 |---|---|---|
-| Paper | `#EDE7D9` | base background — warm kraft/manila, not cream |
-| Ink | `#22271F` | primary text, near-black with a graphite-green undertone |
-| Ledger Line | `#9C9584` | rules, grid lines, dividers |
-| Brass | `#A9752B` | primary accent — annotations, links, active states |
-| Signal Green | `#4C5F49` | secondary accent — AI/data-related content (RAG, vector search, agents) |
-| Redline | `#8C3B2E` | rare use — corrections, callouts, "note to self" marginalia |
+| **Board Background** | `#1B1B1B` | Matte black, warm background |
+| **Board Card** | `#232323` | Slightly lighter charcoal for cards/panels |
+| **Chalk White** | `#F5F1E8` | Primary text, warm off-white chalk stroke |
+| **Chalk Muted** | `#B8B3A8` | Secondary text, muted chalk grey |
+| **Amber Chalk** | `#D9A05B` | Primary accent — headings, links, underlines |
+| **Sage Chalk** | `#7FA98A` | Secondary accent — tags, badges, success state |
+| **Divider Line** | `#3A3A3A` | Faint chalkboard ruler guide lines |
+| **Terracotta Alert** | `#C6685A` | Muted red for callouts |
 
-## Type
+## Typography
 
-- **Display:** Fraunces (or Source Serif 4) — serif with ink-trap detailing, set large, slightly condensed. Reads like typeset engineering documentation, not a magazine headline.
-- **Body:** Public Sans or Inter — quiet, legible, gets out of the way.
-- **Utility / data / code:** IBM Plex Mono — stack labels, terminal snippets, API routes, version numbers.
+- **Headings:** `Architects Daughter` / `Caveat` — handwritten display font.
+- **Body:** `Inter` — clean, readable sans-serif for paragraphs.
+- **Utility / Code:** `JetBrains Mono` — stack tags, API routes, terminal snippets.
 
-## Layout — "cross-section," not a skills grid
+## Signature Features
 
-One continuous vertical cross-section, ordered by where a request actually travels through the stack:
-
-```
-┌─────────────────────────────────────┐
-│  HERO — a single request, traced     │
-│  "trace a login → RBAC → session"    │
-├─────────────────────────────────────┤
-│  01  INTERFACE                       │
-│      React · Flutter · Angular ·     │
-│      Three.js/GSAP · Chart.js        │
-│  ┄┄┄┄┄┄┄┄ signal line ┄┄┄┄┄┄┄┄┄┄┄     │
-│  02  SERVICE                         │
-│      Node/Express · Servlets/JSP ·   │
-│      REST · bcrypt/sessions · RBAC   │
-│  ┄┄┄┄┄┄┄┄ signal line ┄┄┄┄┄┄┄┄┄┄┄     │
-│  03  DATA                            │
-│      Postgres+pgvector/HNSW ·        │
-│      MySQL · Firebase                │
-│  ┄┄┄┄┄┄┄┄ signal line ┄┄┄┄┄┄┄┄┄┄┄     │
-│  04  INTELLIGENCE                    │
-│      Self-hosted Llama3/Gemma2 ·     │
-│      RAG · ReAct agents · LoRA/PEFT  │
-│  ┄┄┄┄┄┄┄┄ signal line ┄┄┄┄┄┄┄┄┄┄┄     │
-│  05  EDGE                            │
-│      ESP32/IoT · OpenCV/facial auth  │
-│      · QR capture · Cloudflare Tunnel│
-├─────────────────────────────────────┤
-│  PROJECTS — case studies, not a grid │
-│  (HRMS-AI, ROH ERP, lovewave)        │
-├─────────────────────────────────────┤
-│  CONTACT — plain, no gimmicks        │
-└─────────────────────────────────────┘
-```
-
-Numbering is justified here (unlike most portfolios) because it's a real sequence — the actual path a request takes through the systems.
-
-## Signature element
-
-A thin ink line — the "signal trace" — runs down the left margin of the page, connecting the five layers. As you scroll, a small dot travels down it, and at each layer it briefly annotates in Brass, like a hand-marked note on a schematic:
-
-- → auth check
-- → hybrid search
-- → agent decides next action
-
-Motion is tied directly to real work (RAG, HITL agent flow), not decoration for its own sake. One bold move; everything else stays quiet.
-
-## Copy tone
-
-Written like documentation, not a sales pitch.
-
-- Yes: "Handles session auth via bcrypt + express-session, RBAC enforced per route."
-- No: "Expertly crafted secure authentication."
-
-Plain verbs, specific nouns, matches the ledger aesthetic throughout.
+1. **Profile Photo in Chalk Frame:** High-resolution portrait framed with a hand-sketched chalk border.
+2. **Handwritten Chalk Entrance Animations:** SVG / anime.js stroke drawing effects for hero titles and section headers.
+3. **Interactive 3D Skill Logo Matrix:** Categorized tech modules (Front End, AI & Data, Programming & Edge) with 3D tilt cards.
