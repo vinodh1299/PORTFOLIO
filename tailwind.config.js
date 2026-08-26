@@ -21,8 +21,8 @@ export default {
         'chalk-hover': '0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 15px 0 rgba(217, 160, 91, 0.25)',
       },
       fontFamily: {
-        handwriting: ["'Architects Daughter'", "'Caveat'", "cursive"],
-        display: ["'Architects Daughter'", "'Caveat'", "cursive"],
+        handwriting: ["'Caveat'", "'Architects Daughter'", "cursive"],
+        display: ["'Caveat'", "'Architects Daughter'", "cursive"],
         sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
