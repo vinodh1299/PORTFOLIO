@@ -145,11 +145,11 @@ const PRESETS = [
 ];
 
 const repositories = [
-  { name: "enterprise-ai-platform", lang: "Python", url: "https://github.com/vinodh1299/enterprise-ai-platform" },
-  { name: "HRMs-ERP", lang: "Dart", url: "https://github.com/vinodh1299/HRMs-ERP" },
-  { name: "ROH-ERP", lang: "Dart", url: "https://github.com/vinodh1299/ROH-ERP" },
-  { name: "ROH-BACKOFFICE", lang: "EJS", url: "https://github.com/vinodh1299/ROH-BACKOFFICE" },
-  { name: "PRE-DISPATCH-INSPECTION", lang: "Java", url: "https://github.com/vinodh1299/PRE-DISPATCH-INSPECTION" }
+  { name: "enterprise-ai-platform", lang: "Python", url: "https://github.com/vinodh1299/enterprise-ai-platform", isTop: true, badge: "CORE AI ENGINE" },
+  { name: "HRMs-ERP", lang: "Dart", url: "https://github.com/vinodh1299/HRMs-ERP", isTop: true, badge: "PRODUCTION ERP" },
+  { name: "ROH-ERP", lang: "Dart", url: "https://github.com/vinodh1299/ROH-ERP", isTop: true, badge: "PRODUCTION ERP" },
+  { name: "ROH-BACKOFFICE", lang: "EJS", url: "https://github.com/vinodh1299/ROH-BACKOFFICE", isTop: false, badge: "ADMIN UTILITIES" },
+  { name: "PRE-DISPATCH-INSPECTION", lang: "Java", url: "https://github.com/vinodh1299/PRE-DISPATCH-INSPECTION", isTop: false, badge: "MOBILE INSPECTION" }
 ];
 
 const TRACE_PATHS = {
@@ -202,8 +202,20 @@ const SKILL_CATEGORIES = [
     ]
   },
   {
-    category: "DATA & AI ARCHITECTURES",
+    category: "BACKEND DEVELOPMENT",
     color: "sage",
+    skills: [
+      { name: "FastAPI", level: "Async APIs", icon: Zap, tag: "Python Backend" },
+      { name: "Node.js & Express", level: "REST APIs", icon: Server, tag: "Node Gateway" },
+      { name: "Java Servlets/JSP", level: "Enterprise", icon: JavaIcon, tag: "Java Backend" },
+      { name: "REST & WebSockets", level: "Real-time", icon: Globe, tag: "Protocols" },
+      { name: "Security & RBAC", level: "Auth Control", icon: ShieldCheck, tag: "Access Gate" },
+      { name: "Microservices", level: "Routing", icon: Workflow, tag: "Architecture" }
+    ]
+  },
+  {
+    category: "DATA & AI ARCHITECTURES",
+    color: "amber",
     skills: [
       { name: "Python", level: "Expert", icon: PythonIcon, tag: "AI/ML Core" },
       { name: "Machine Learning", level: "Models", icon: Brain, tag: "Algorithms" },
@@ -215,13 +227,14 @@ const SKILL_CATEGORIES = [
   },
   {
     category: "PROGRAMMING LANGUAGES & SYSTEMS",
-    color: "amber",
+    color: "sage",
     skills: [
+      { name: "Python", level: "Scripting/AI", icon: PythonIcon, tag: "Data Science" },
       { name: "Java", level: "Servlets/APIs", icon: JavaIcon, tag: "Backend" },
       { name: "C / C++", level: "Embedded/Systems", icon: CPPIcon, tag: "Hardware" },
-      { name: "Python", level: "Scripting/AI", icon: PythonIcon, tag: "Data Science" },
       { name: "Dart", level: "Flutter Core", icon: FlutterIcon, tag: "Mobile" },
-      { name: "ESP32 / IoT", level: "Hardware Sensors", icon: Radio, tag: "Edge IoT" }
+      { name: "TypeScript", level: "Typed Code", icon: Code2, tag: "Frontend/Node" },
+      { name: "ESP32 / IoT", level: "Hardware Sensors", icon: Radio, tag: "Embedded" }
     ]
   }
 ];
@@ -1046,28 +1059,60 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 6: REPOSITORY DIRECTORY */}
+          {/* SECTION 6: FEATURED REPOSITORIES */}
           <section className="chalk-card rounded-xl p-6 border border-[#3A3A3A]">
-            <span className="font-mono text-xs text-[#D9A05B] uppercase block font-bold mb-4 flex items-center gap-2">
-              <FolderGit className="w-4 h-4" />
-              REPOSITORY DIRECTORY INDEX
-            </span>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-[#3A3A3A] pb-3 mb-5 gap-2">
+              <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
+                <FolderGit className="w-4 h-4 text-[#D9A05B]" />
+                FEATURED PRODUCTION CODEBASES & REPOSITORIES
+              </span>
+              <span className="font-mono text-[10px] text-[#7FA98A] font-bold">
+                PROD & OPEN SOURCE WORK
+              </span>
+            </div>
+
+            <div className="space-y-3 font-mono text-xs">
               {repositories.map((repo, idx) => (
-                <div key={idx} className="flex justify-between items-center py-2.5 px-3 rounded-lg bg-[#1B1B1B] border border-[#3A3A3A] hover:border-[#D9A05B] font-mono text-xs transition-colors">
+                <div 
+                  key={idx} 
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-[#1B1B1B] border transition-all duration-200 gap-2 ${
+                    repo.isTop ? "border-[#D9A05B]/60 hover:border-[#D9A05B]" : "border-[#3A3A3A] hover:border-[#B8B3A8]"
+                  }`}
+                >
                   <div className="flex items-center gap-3">
-                    <span className="text-[#3A3A3A] font-bold">{(idx + 1).toString().padStart(2, "0")}</span>
-                    <a href={repo.url} target="_blank" rel="noreferrer" className="font-bold text-[#F5F1E8] hover:text-[#D9A05B] transition-colors">
+                    <span className="text-[#3A3A3A] font-bold text-xs">{(idx + 1).toString().padStart(2, "0")}</span>
+                    <a 
+                      href={repo.url} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="font-bold text-[#F5F1E8] hover:text-[#D9A05B] transition-colors text-sm"
+                    >
                       {repo.name}
                     </a>
+                    {repo.badge && (
+                      <span className={`text-[10px] px-2 py-0.5 rounded font-bold border ${
+                        repo.isTop 
+                          ? "bg-[#D9A05B]/15 text-[#D9A05B] border-[#D9A05B]/40" 
+                          : "bg-[#7FA98A]/15 text-[#7FA98A] border-[#7FA98A]/40"
+                      }`}>
+                        {repo.badge}
+                      </span>
+                    )}
                   </div>
-                  <div className="flex items-center gap-2">
+
+                  <div className="flex items-center gap-3">
                     {repo.lang && (
-                      <span className="text-[10px] bg-[#232323] px-2 py-0.5 rounded border border-[#3A3A3A] text-[#B8B3A8]">
+                      <span className="text-[10px] bg-[#232323] px-2.5 py-1 rounded-lg border border-[#3A3A3A] text-[#B8B3A8]">
                         {repo.lang}
                       </span>
                     )}
-                    <a href={repo.url} target="_blank" rel="noreferrer" className="text-[#3A3A3A] hover:text-[#D9A05B]">
+                    <a 
+                      href={repo.url} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="inline-flex items-center gap-1 text-[#B8B3A8] hover:text-[#D9A05B] font-bold text-[11px]"
+                    >
+                      <span>CODE</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
