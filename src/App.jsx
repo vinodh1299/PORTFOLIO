@@ -386,7 +386,7 @@ export default function App() {
     setTermState("COMPILING");
     setTermLogs(["[CHALKBOARD] Writing message envelope...", "[CHALKBOARD] Sanitizing payload..."]);
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY || "68de7d10-f1d5-4e81-9f2e-ab23a46943ca";
 
     await new Promise(r => setTimeout(r, 800));
     setTermLogs((prev) => [
