@@ -354,7 +354,7 @@ export default function App() {
   };
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#1B1B1B] text-[#F5F1E8] font-sans relative antialiased selection:bg-[#D9A05B]/30 selection:text-[#D9A05B]">
+    <div className="min-h-screen bg-[#1B1B1B] text-[#F5F1E8] font-sans relative antialiased selection:bg-[#D9A05B]/30 selection:text-[#D9A05B]">
       
       {/* Background Chalkboard Grid Texture */}
       <div className="fixed inset-0 chalkboard-grid pointer-events-none z-0 opacity-50" />
