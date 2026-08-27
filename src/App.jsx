@@ -189,42 +189,6 @@ const repositories = [
   { name: "PRE-DISPATCH-INSPECTION", lang: "Java", url: "https://github.com/vinodh1299/PRE-DISPATCH-INSPECTION", isTop: false, badge: "MOBILE INSPECTION" }
 ];
 
-const TRACE_PATHS = {
-  enterpriseAI: {
-    label: "Trace Enterprise AI Multi-Agent Prompt Flow",
-    buttonLabel: "01. ENTERPRISE AI",
-    steps: [
-      { loc: "01 INTERFACE", action: "User enters prompt query in React dashboard", code: "POST /api/ai/agent/chat { prompt }" },
-      { loc: "02 SERVICE", action: "FastAPI router checks input and redacts PII data", code: "Security.sanitize(prompt) -> redactPII()" },
-      { loc: "03 DATA", action: "pgvector similarity search queries hybrid database", code: "SELECT text FROM docs WHERE embedding <=> query" },
-      { loc: "04 INTELLIGENCE", action: "Autonomous ReAct agent calls SQL search tools", code: "AgentLoop.callTool('query_database')" },
-      { loc: "05 EDGE", action: "Streams token metrics and costs back to telemetry log", code: "Observability.logCostMetrics(P90_latency)" }
-    ]
-  },
-  shiftSync: {
-    label: "Trace HRMs ERP Shift Sync Request",
-    buttonLabel: "02. HRMs ERP SYNC",
-    steps: [
-      { loc: "01 INTERFACE", action: "Flutter Client requests worker shift schedules", code: "GET /api/v1/shifts/assign" },
-      { loc: "02 SERVICE", action: "Express Backend verifies user authorization role", code: "authMiddleware.verifyRole('ADMIN')" },
-      { loc: "03 DATA", action: "PostgreSQL Database writes new shift assignments", code: "INSERT INTO employee_shifts VALUES..." },
-      { loc: "04 INTELLIGENCE", action: "AI Optimizer resolves shift constraints and conflicts", code: "Optimizer.matchShifts(workerPool)" },
-      { loc: "05 EDGE", action: "Flutter app syncs cached data and triggers notification", code: "PushAgent.notifyDevice(deviceId)" }
-    ]
-  },
-  rohErp: {
-    label: "Trace ROH ERP Therapy & RBAC Sync",
-    buttonLabel: "03. ROH ERP SYNC",
-    steps: [
-      { loc: "01 INTERFACE", action: "Therapist logs treatment session in Flutter client", code: "POST /api/v1/therapy/sessions { client_id, notes }" },
-      { loc: "02 SERVICE", action: "Express gateway verifies JWT token & RBAC role access", code: "rbacMiddleware.verifyRole('THERAPIST_WRITE')" },
-      { loc: "03 DATA", action: "MySQL database records therapy milestone & progress data", code: "INSERT INTO therapy_logs (client_id, milestone) VALUES..." },
-      { loc: "04 INTELLIGENCE", action: "Analytics module computes child progress trends", code: "AnalyticsEngine.calculateProgress(client_id)" },
-      { loc: "05 EDGE", action: "Syncs updated milestone data to Parent & Director dashboards", code: "NotificationAgent.pushToDashboard(parentId)" }
-    ]
-  }
-};
-
 const SKILL_CATEGORIES = [
   {
     category: "FRONT END DEVELOPMENT",
@@ -276,63 +240,12 @@ const SKILL_CATEGORIES = [
   }
 ];
 
-const LAYERS_DATA = [
-  {
-    num: "01",
-    tier: "INTERFACE LAYER",
-    title: "Frontend & Mobile Presentation",
-    desc: "Cross-platform mobile layouts, streaming user interfaces, and responsive web clients.",
-    tags: ["React", "Flutter", "TypeScript", "WebSocket Sync"],
-    isAI: false
-  },
-  {
-    num: "02",
-    tier: "SERVICE GATEWAY",
-    title: "Server Backends & REST APIs",
-    desc: "Business logic routing, role authorization (RBAC), API rate limits, and PII data sanitization.",
-    tags: ["FastAPI", "Express.js", "Python API", "PII Redactor"],
-    isAI: false
-  },
-  {
-    num: "03",
-    tier: "VECTOR & DATA TIER",
-    title: "Relational Ledgers & Vector Search",
-    desc: "PostgreSQL schemas with pgvector indices, Redis caching layers, and hybrid search.",
-    tags: ["PostgreSQL (pgvector)", "MySQL", "Redis Cache", "Firebase"],
-    isAI: true
-  },
-  {
-    num: "04",
-    tier: "INTELLIGENCE TIER",
-    title: "Autonomous AI & Matching Systems",
-    desc: "Self-hosted Llama 3/Gemma models, ReAct tool-calling loops, and shift constraint solvers.",
-    tags: ["enterprise-ai-platform", "ReAct Agents", "Text-to-SQL", "Shift Optimizer"],
-    isAI: true
-  },
-  {
-    num: "05",
-    tier: "EDGE & HARDWARE TIER",
-    title: "Physical Devices & Telemetry",
-    desc: "Handheld QR scanners, ESP32 IoT sensors, camera vision, and local SLM runtimes.",
-    tags: ["Android Handhelds", "ESP32 / IoT", "OpenCV Vision", "Cloudflare Tunnel"],
-    isAI: false
-  }
-];
-
 export default function App() {
-  const [activeTrace, setActiveTrace] = useState("enterpriseAI");
-  const [traceStep, setTraceStep] = useState(0);
-  const [isPlayingTrace, setIsPlayingTrace] = useState(true);
-
   // Recruiter Contact State
   const [emailInput, setEmailInput] = useState("");
   const [msgInput, setMsgInput] = useState("");
   const [termLogs, setTermLogs] = useState([]);
   const [termState, setTermState] = useState("IDLE");
-
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: containerRef });
-  const dotProgressY = useTransform(scrollYProgress, [0.1, 0.9], ["0%", "100%"]);
 
   // --- ANIME.JS HANDWRITING & ENTRANCE ANIMATIONS ---
   useEffect(() => {
@@ -364,16 +277,6 @@ export default function App() {
       duration: 900
     });
   }, []);
-
-  useEffect(() => {
-    let interval;
-    if (isPlayingTrace) {
-      interval = setInterval(() => {
-        setTraceStep((prev) => (prev + 1) % TRACE_PATHS[activeTrace].steps.length);
-      }, 3500);
-    }
-    return () => clearInterval(interval);
-  }, [activeTrace, isPlayingTrace]);
 
   const runTransmitter = async (e) => {
     e.preventDefault();
@@ -526,31 +429,6 @@ export default function App() {
                 <span className="text-[#D9A05B] font-bold">AI / RAG / Flutter</span>
               </div>
             </div>
-
-            {/* Scroll Indicator */}
-            <div className="hidden lg:block mt-8 relative pl-4 border-l border-[#3A3A3A] h-36">
-              <span className="font-mono text-[10px] text-[#D9A05B] uppercase block absolute -top-5 left-0 font-bold">
-                CHALK TRACKER
-              </span>
-              <motion.div 
-                style={{ top: dotProgressY }} 
-                className="w-3 h-3 rounded-full bg-[#D9A05B] absolute -left-[6px] shadow-sm shadow-[#D9A05B]"
-              />
-              <div className="text-xs font-mono space-y-3 text-[#B8B3A8] pt-1 pl-2">
-                <div>
-                  <span className="block text-[10px] font-bold text-[#F5F1E8]">01 SKILL MATRIX</span>
-                  <span className="text-[9px] text-[#B8B3A8]">Tech Logos</span>
-                </div>
-                <div>
-                  <span className="block text-[10px] font-bold text-[#D9A05B]">02 PIPELINE TRACE</span>
-                  <span className="text-[9px] text-[#B8B3A8]">System Flow</span>
-                </div>
-                <div>
-                  <span className="block text-[10px] font-bold text-[#7FA98A]">03 MODEL CARDS</span>
-                  <span className="text-[9px] text-[#B8B3A8]">Projects & ERPs</span>
-                </div>
-              </div>
-            </div>
           </div>
         </aside>
 
@@ -688,95 +566,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 3: SYSTEM ARCHITECTURE PIPELINE TRACE */}
-          <section className="chalk-card rounded-xl p-6 md:p-8 relative overflow-hidden border border-[#3A3A3A]">
-            <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 border-b border-[#3A3A3A] pb-5 mb-6">
-              <div>
-                <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#D9A05B]" />
-                  INTERACTIVE REQUEST TRACER
-                </span>
-                <h2 className="font-handwriting text-3xl font-extrabold text-[#F5F1E8] mt-1">
-                  5-Layer Request Flow
-                </h2>
-              </div>
-              <div className="flex items-center gap-2 font-mono text-xs bg-[#1B1B1B] px-3.5 py-1.5 rounded-lg border border-[#3A3A3A] text-[#B8B3A8]">
-                <Activity className="w-4 h-4 text-[#7FA98A] animate-pulse" />
-                <span>CHALKBOARD RUNTIME</span>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#B8B3A8] mb-6 leading-relaxed">
-              Trace how data flows across the system stack — from client interfaces down to server APIs, pgvector databases, ReAct agents, and hardware sensors.
-            </p>
-
-            {/* Selection Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 font-mono text-xs">
-              {Object.keys(TRACE_PATHS).map((key) => (
-                <button
-                  key={key}
-                  onClick={() => {
-                    setActiveTrace(key);
-                    setTraceStep(0);
-                  }}
-                  className={`text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer ${
-                    activeTrace === key 
-                      ? "border-[#D9A05B] bg-[#D9A05B]/10 text-[#F5F1E8] font-bold" 
-                      : "border-[#3A3A3A] bg-[#1B1B1B] hover:bg-[#3A3A3A]/40 text-[#B8B3A8]"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 text-[#F5F1E8]">
-                    <span className={`w-2 h-2 rounded-full ${activeTrace === key ? "bg-[#D9A05B] animate-ping" : "bg-[#3A3A3A]"}`} />
-                    {TRACE_PATHS[key].buttonLabel}
-                  </div>
-                  <div className="text-[11px] mt-1 text-[#B8B3A8] truncate">{TRACE_PATHS[key].label}</div>
-                </button>
-              ))}
-            </div>
-
-            {/* Trace Runner Box */}
-            <div className="bg-[#1B1B1B] rounded-xl p-5 font-mono text-xs border border-[#3A3A3A]">
-              <div className="flex justify-between items-center border-b border-[#3A3A3A] pb-3 mb-4 text-[11px]">
-                <span className="flex items-center gap-2 text-[#D9A05B] font-bold font-mono">
-                  <Terminal className="w-4 h-4" />
-                  DIAGNOSTIC TRACE LOG
-                </span>
-                <span className="text-[#7FA98A] font-bold font-mono">
-                  STEP {traceStep + 1} OF 5
-                </span>
-              </div>
-              
-              <div className="space-y-3">
-                {TRACE_PATHS[activeTrace].steps.map((step, idx) => {
-                  const isActive = idx === traceStep;
-                  return (
-                    <div 
-                      key={idx} 
-                      className={`flex flex-col md:flex-row md:items-center justify-between gap-2 p-3 rounded-lg transition-all duration-300 ${
-                        isActive 
-                          ? "bg-[#D9A05B]/10 text-[#D9A05B] border-l-4 border-[#D9A05B] pl-3" 
-                          : "text-[#B8B3A8] hover:bg-[#232323]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className={`px-2 py-0.5 text-[10px] rounded font-bold border ${
-                          isActive ? "border-[#D9A05B] text-[#D9A05B] bg-[#D9A05B]/10" : "border-[#3A3A3A] text-[#B8B3A8]"
-                        }`}>
-                          {step.loc}
-                        </span>
-                        <span className="text-xs text-[#F5F1E8] font-medium">{step.action}</span>
-                      </div>
-                      <div className="bg-[#232323] text-[#7FA98A] px-3 py-1.5 rounded border border-[#3A3A3A] text-[11px] font-mono select-all">
-                        {step.code}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 4: FEATURED PROJECTS */}
+          {/* SECTION 3: FEATURED PROJECTS */}
           <section className="space-y-8">
             <div className="border-b border-[#3A3A3A] pb-3 flex items-center justify-between">
               <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
@@ -806,21 +596,17 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div className="text-xs text-[#B8B3A8] space-y-4 leading-relaxed">
                   <p>
-                    A production-grade, multi-agent AI engine configured to process hybrid dense/sparse vector document RAG search, execute natural language Text-to-SQL business intelligence, and manage stateful multi-turn conversation memory.
+                    Production-grade multi-agent RAG search engine processing hybrid vector document retrieval, natural language Text-to-SQL analytics, and automated PII redaction.
                   </p>
-                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Core Achievements & Architecture:</h4>
+                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Key Architecture Highlights:</h4>
                   <ul className="space-y-2 text-[#F5F1E8]">
                     <li className="flex items-start gap-2">
                       <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Hybrid Dense/Sparse RAG:</strong> Combines pgvector cosine similarity with sparse keyword search (RRF + Reranking) for precise retrieval.</span>
+                      <span><strong>Hybrid Vector RAG:</strong> pgvector cosine similarity + sparse keyword search with reranking.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Autonomous ReAct Agent:</strong> Runs a ReAct tool-calling loop with risk-staged manager approvals for secure operations.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Text-to-SQL Analytics:</strong> Parses natural language requests into read-only SQL queries with built-in database sanitization guardrails.</span>
+                      <span><strong>Autonomous ReAct Agent:</strong> Multi-turn tool calling with natural language Text-to-SQL guardrails.</span>
                     </li>
                   </ul>
                   <div className="pt-2">
@@ -894,21 +680,17 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div className="text-xs text-[#B8B3A8] space-y-4 leading-relaxed">
                   <p>
-                    A comprehensive Human Resource Management System built to manage workforce attendance, live shifts tracking, automated payroll, and scheduling algorithms.
+                    Workforce management ERP handling live shift scheduling algorithms, automated attendance-to-payroll calculations, and RBAC authorization.
                   </p>
-                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Core Features:</h4>
+                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Key Architecture Highlights:</h4>
                   <ul className="space-y-2 text-[#F5F1E8]">
                     <li className="flex items-start gap-2">
                       <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Automated Scheduling:</strong> Uses dynamic shift constraint satisfaction algorithms to prevent conflicts.</span>
+                      <span><strong>Automated Shift Scheduling:</strong> Dynamic constraint solver eliminating worker schedule conflicts.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Instant Payroll:</strong> Automatically calculates attendance hours and payroll metrics.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Role-Based Access (RBAC):</strong> Strict permission gating per API route for confidential records.</span>
+                      <span><strong>Role-Based Access (RBAC):</strong> Strict permission gating protecting confidential employee records.</span>
                     </li>
                   </ul>
                   <div className="pt-2">
@@ -976,21 +758,17 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div className="text-xs text-[#B8B3A8] space-y-4 leading-relaxed">
                   <p>
-                    A Flutter-based therapy and client-tracking application built for the Ray of Hope Center for Autism, designed to replace manual registers and charts with a secure, role-specific dashboard system.
+                    Flutter therapy tracking application built for Ray of Hope Center for Autism, featuring 3 dedicated user dashboards and role-gated health data.
                   </p>
-                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Modules & Features:</h4>
+                  <h4 className="font-mono text-xs font-bold text-[#D9A05B] uppercase">Key Architecture Highlights:</h4>
                   <ul className="space-y-2 text-[#F5F1E8]">
                     <li className="flex items-start gap-2">
                       <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Three Purpose-Built Dashboards:</strong> Directors get admin overviews, therapists manage treatment logs, and parents track progress & schedules.</span>
+                      <span><strong>3 Purpose-Built Dashboards:</strong> Custom views for Directors (admin), Therapists (treatment logs), and Parents (progress tracking).</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Access Gated by RBAC:</strong> Granular role-based controls protecting sensitive client health and therapy milestones.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7FA98A] font-bold">✓</span>
-                      <span><strong>Fullstack Implementation:</strong> Built end-to-end, connecting the Flutter client with Node.js controllers and EJS admin utilities.</span>
+                      <span><strong>Fullstack Architecture:</strong> Flutter mobile app integrated with Node.js controllers and MySQL database.</span>
                     </li>
                   </ul>
                   <div className="pt-2">
@@ -1042,58 +820,6 @@ export default function App() {
                 </div>
               </div>
             </ChalkTiltCard>
-          </section>
-
-          {/* SECTION 5: 5 PIPELINE ARCHITECTURE TIERS */}
-          <section className="space-y-6">
-            <div className="border-b border-[#3A3A3A] pb-3 flex items-center justify-between">
-              <span className="font-mono text-xs text-[#D9A05B] uppercase font-bold flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#D9A05B]" />
-                5 ARCHITECTURE STACK TIERS
-              </span>
-              <span className="font-mono text-xs text-[#B8B3A8]">SYSTEM PIPELINE</span>
-            </div>
-
-            <div className="space-y-4">
-              {LAYERS_DATA.map((layer, idx) => (
-                <ChalkTiltCard 
-                  key={idx} 
-                  maxTilt={4} 
-                  className={`chalk-card rounded-xl p-5 border relative transition-all ${
-                    layer.isAI ? "border-[#D9A05B]/50 bg-[#D9A05B]/5" : "border-[#3A3A3A]"
-                  }`}
-                >
-                  <span className="font-mono text-2xl font-extrabold text-[#3A3A3A] absolute top-4 right-5 select-none">
-                    {layer.num} //
-                  </span>
-                  <span className={`font-mono text-xs uppercase block font-bold ${
-                    layer.isAI ? "text-[#D9A05B]" : "text-[#7FA98A]"
-                  }`}>
-                    {layer.tier}
-                  </span>
-                  <h4 className="font-handwriting text-2xl font-bold text-[#F5F1E8] mt-0.5">
-                    {layer.title}
-                  </h4>
-                  <p className="text-xs text-[#B8B3A8] mt-1 leading-relaxed">
-                    {layer.desc}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {layer.tags.map((tag, tIdx) => (
-                      <span 
-                        key={tIdx} 
-                        className={`font-mono text-[11px] px-2.5 py-0.5 rounded border ${
-                          layer.isAI 
-                            ? "bg-[#D9A05B]/15 border-[#D9A05B]/40 text-[#D9A05B] font-bold" 
-                            : "bg-[#1B1B1B] border-[#3A3A3A] text-[#B8B3A8]"
-                        }`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </ChalkTiltCard>
-              ))}
-            </div>
           </section>
 
           {/* SECTION 6: FEATURED REPOSITORIES */}
