@@ -7,22 +7,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        boardBg: "#1B1B1B",
-        boardCard: "#232323",
-        chalkWhite: "#F5F1E8",
-        chalkMuted: "#B8B3A8",
-        amberChalk: "#D9A05B",
-        sageChalk: "#7FA98A",
-        dividerChalk: "#3A3A3A",
-        terracottaRed: "#C6685A",
+        journalPaper: "#FBF9F5",
+        journalCard: "#FFFFFF",
+        journalInk: "#121411",
+        journalMuted: "#5F635D",
+        journalBorder: "#DCD7CE",
+        journalSubtle: "#F2EFE8",
+        editorialAmber: "#B87B2E",
+        signalGreen: "#2D5940",
+        stampRed: "#A8382B",
       },
       boxShadow: {
-        'chalk-card': '0 15px 35px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(58, 58, 58, 0.8)',
-        'chalk-hover': '0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 15px 0 rgba(217, 160, 91, 0.25)',
+        'journal-card': '0 4px 20px -2px rgba(18, 20, 17, 0.05), 0 0 0 1px rgba(220, 215, 206, 0.8)',
+        'journal-hover': '0 12px 30px -4px rgba(18, 20, 17, 0.1), 0 0 0 1px rgba(184, 123, 46, 0.4)',
+        'blueprint': '0 8px 24px -4px rgba(45, 89, 64, 0.08), 0 0 0 1px rgba(45, 89, 64, 0.25)',
       },
       fontFamily: {
-        handwriting: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        editorial: ["'Newsreader'", "Georgia", "serif"],
+        display: ["'Newsreader'", "Georgia", "serif"],
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
@@ -30,6 +32,3 @@ export default {
   },
   plugins: [],
 }
-
-
-

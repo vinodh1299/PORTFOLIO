@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,75 +6,93 @@
 
 @layer base {
   body {
-    background-color: #1B1B1B;
-    color: #F5F1E8;
+    background-color: #FBF9F5;
+    color: #121411;
     font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
   }
   
-  /* Chalkboard Custom Scrollbar */
+  /* Editorial Custom Scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #1B1B1B;
-    border-left: 1px solid #3A3A3A;
+    background: #FBF9F5;
+    border-left: 1px solid #DCD7CE;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3A3A3A;
-    border-radius: 3px;
+    background: #D5CEBF;
+    border-radius: 2px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #D9A05B;
+    background: #B87B2E;
   }
 }
 
-/* Chalkboard Noise & Grid Texture */
-.chalkboard-grid {
+/* Architectural Paper Grid Pattern */
+.journal-grid {
   background-image: 
-    linear-gradient(to right, rgba(58, 58, 58, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(58, 58, 58, 0.15) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(220, 215, 206, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 215, 206, 0.45) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Chalk Card */
-.chalk-card {
-  background: #232323;
-  border: 1px solid #3A3A3A;
-  border-radius: 0.75rem;
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Blueprint Dot Matrix Pattern */
+.blueprint-dots {
+  background-image: radial-gradient(rgba(45, 89, 64, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-.chalk-card:hover {
-  border-color: #D9A05B;
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8), 0 0 15px 0 rgba(217, 160, 91, 0.2);
+/* Rubber Stamp Styling */
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.5rem;
+  border-width: 1px;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-/* 3D Card Base */
-.card-3d {
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
-  transform-style: preserve-3d;
-  will-change: transform;
+/* Editorial Card */
+.journal-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCD7CE;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px -2px rgba(18, 20, 17, 0.05);
+  transition: all 0.2s ease-in-out;
 }
 
-/* Wobbly Chalk Underline */
-.chalk-underline {
+.journal-card:hover {
+  border-color: #B87B2E;
+  box-shadow: 0 10px 28px -4px rgba(18, 20, 17, 0.09);
+}
+
+/* Technical Registration Crosshair */
+.reg-crosshair {
   position: relative;
-  display: inline-block;
 }
-.chalk-underline::after {
+.reg-crosshair::before,
+.reg-crosshair::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 3px;
-  background: #D9A05B;
-  border-radius: 2px;
-  opacity: 0.85;
+  background-color: #B87B2E;
+  opacity: 0.4;
 }
-
-
-
+.reg-crosshair::before {
+  top: -6px;
+  bottom: -6px;
+  left: 0;
+  width: 1px;
+}
+.reg-crosshair::after {
+  left: -6px;
+  right: -6px;
+  top: 0;
+  height: 1px;
+}
